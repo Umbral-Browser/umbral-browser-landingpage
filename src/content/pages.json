@@ -59,15 +59,23 @@
       "intro": "Paquetes de prueba y pasos para usarlos sin mezclar tus perfiles.",
       "sections": [
         {
-          "heading": "Disponibilidad real",
+          "heading": "Descargas disponibles",
           "paragraphs": [
-            "Linux x86_64 con Flatpak es la plataforma principal y recomendada. Windows x86_64 se ofrece como ZIP experimental, con instalación y actualizaciones manuales. No se alojan binarios en esta web ni se anuncia disponibilidad en Flathub."
+            "Descarga el archivo .flatpak para Linux x86_64 o el instalador .exe experimental para Windows x86_64 desde GitHub Releases. Umbral no está disponible en Flathub."
           ],
           "code": null,
           "links": [
             {
-              "label": "Código y paquetes publicados, si los hay",
-              "href": "https://github.com/Martin08ABM/umbral-browser/releases"
+              "label": "Descargar Flatpak para Linux x86_64",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/releases/latest/download/umbral-linux-x86_64.flatpak"
+            },
+            {
+              "label": "Descargar instalador para Windows x86_64",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/releases/latest/download/umbral-windows-x86_64-installer.exe"
+            },
+            {
+              "label": "Ver versiones publicadas",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/releases"
             },
             {
               "label": "Guía técnica de compilación",
@@ -76,11 +84,19 @@
           ]
         },
         {
-          "heading": "Instalar tu bundle Flatpak",
+          "heading": "Instalar en Linux con Flatpak",
           "paragraphs": [
-            "Con Flatpak y el runtime requerido disponibles, ejecuta desde la raíz de tu checkout con el bundle recién generado. No es una descarga pública de esta web."
+            "Con Flatpak y el entorno de ejecución requerido disponibles, descarga el archivo .flatpak y ejecuta estos comandos desde la carpeta donde lo guardaste."
           ],
-          "code": "flatpak install --user dist/umbral-linux-x86_64.flatpak\nflatpak run io.github.martin08abm.umbralbrowser",
+          "code": "flatpak install --user ./umbral-linux-x86_64.flatpak\nflatpak run io.github.martin08abm.umbralbrowser",
+          "links": []
+        },
+        {
+          "heading": "Instalar en Windows",
+          "paragraphs": [
+            "Descarga umbral-windows-x86_64-installer.exe desde GitHub Releases, ábrelo y sigue los pasos del instalador."
+          ],
+          "code": null,
           "links": []
         },
         {
@@ -95,9 +111,9 @@
         {
           "heading": "Actualizar manualmente",
           "paragraphs": [
-            "Las actualizaciones del navegador son manuales. En Linux, antes de sustituir el Flatpak, cierra Umbral y respalda su perfil. Compila o consigue un bundle más reciente de confianza. Reinstalar conserva los datos si no usas --delete-data. Comprueba el identificador de compilación en about:support; el nombre del paquete puede seguir siendo 1.0.0. En Windows, sustituye manualmente los archivos del ZIP por los de una compilación nueva."
+            "Cierra Umbral y haz una copia de tu perfil. En Linux, descarga el .flatpak más reciente y ejecuta el comando desde la carpeta de descarga. En Windows, descarga y ejecuta el instalador .exe de la nueva versión. Puedes comprobar la versión instalada en about:support."
           ],
-          "code": "flatpak uninstall --user io.github.martin08abm.umbralbrowser\nflatpak install --user dist/umbral-linux-x86_64.flatpak",
+          "code": "flatpak install --user --reinstall ./umbral-linux-x86_64.flatpak",
           "links": []
         },
         {
@@ -473,15 +489,23 @@
       "intro": "Test packages and instructions that keep your profiles separate.",
       "sections": [
         {
-          "heading": "Actual availability",
+          "heading": "Available downloads",
           "paragraphs": [
-            "Linux x86_64 with Flatpak is the primary and recommended platform. Windows x86_64 is offered as an experimental ZIP with manual installation and updates. This website does not host binaries or announce Flathub availability."
+            "Download the .flatpak file for Linux x86_64 or the experimental .exe installer for Windows x86_64 from GitHub Releases. Umbral is not available on Flathub."
           ],
           "code": null,
           "links": [
             {
-              "label": "Source and published packages, if any",
-              "href": "https://github.com/Martin08ABM/umbral-browser/releases"
+              "label": "Download Flatpak for Linux x86_64",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/releases/latest/download/umbral-linux-x86_64.flatpak"
+            },
+            {
+              "label": "Download the installer for Windows x86_64",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/releases/latest/download/umbral-windows-x86_64-installer.exe"
+            },
+            {
+              "label": "View published releases",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/releases"
             },
             {
               "label": "Technical build guide",
@@ -490,11 +514,19 @@
           ]
         },
         {
-          "heading": "Install your Flatpak bundle",
+          "heading": "Install on Linux with Flatpak",
           "paragraphs": [
-            "With Flatpak and the required runtime available, run this from your checkout root with the freshly generated bundle. This is not a public download from this website."
+            "With Flatpak and the required runtime available, download the .flatpak file and run these commands from the folder where you saved it."
           ],
-          "code": "flatpak install --user dist/umbral-linux-x86_64.flatpak\nflatpak run io.github.martin08abm.umbralbrowser",
+          "code": "flatpak install --user ./umbral-linux-x86_64.flatpak\nflatpak run io.github.martin08abm.umbralbrowser",
+          "links": []
+        },
+        {
+          "heading": "Install on Windows",
+          "paragraphs": [
+            "Download umbral-windows-x86_64-installer.exe from GitHub Releases, open it, and follow the installer prompts."
+          ],
+          "code": null,
           "links": []
         },
         {
@@ -509,9 +541,9 @@
         {
           "heading": "Update manually",
           "paragraphs": [
-            "Browser updates are manual. On Linux, before replacing the Flatpak, close Umbral and back up its profile. Build or obtain a newer trusted bundle. Reinstalling preserves data if you do not use --delete-data. Check the build identifier in about:support; the package name may still say 1.0.0. On Windows, manually replace the ZIP files with those from a newer build."
+            "Close Umbral and back up your profile. On Linux, download the latest .flatpak and run the command from your download folder. On Windows, download and run the .exe installer for the new version. You can check the installed version in about:support."
           ],
-          "code": "flatpak uninstall --user io.github.martin08abm.umbralbrowser\nflatpak install --user dist/umbral-linux-x86_64.flatpak",
+          "code": "flatpak install --user --reinstall ./umbral-linux-x86_64.flatpak",
           "links": []
         },
         {
@@ -887,15 +919,23 @@
       "intro": "Paquets de prova i passos per utilitzar-los sense barrejar els perfils.",
       "sections": [
         {
-          "heading": "Disponibilitat real",
+          "heading": "Descàrregues disponibles",
           "paragraphs": [
-            "Linux x86_64 amb Flatpak és la plataforma principal i recomanada. Windows x86_64 s’ofereix com a ZIP experimental, amb instal·lació i actualitzacions manuals. Aquesta web no allotja binaris ni anuncia disponibilitat a Flathub."
+            "Baixa el fitxer .flatpak per a Linux x86_64 o l’instal·lador .exe experimental per a Windows x86_64 des de GitHub Releases. Umbral no està disponible a Flathub."
           ],
           "code": null,
           "links": [
             {
-              "label": "Codi i paquets publicats, si n’hi ha",
-              "href": "https://github.com/Martin08ABM/umbral-browser/releases"
+              "label": "Baixa el Flatpak per a Linux x86_64",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/releases/latest/download/umbral-linux-x86_64.flatpak"
+            },
+            {
+              "label": "Baixa l’instal·lador per a Windows x86_64",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/releases/latest/download/umbral-windows-x86_64-installer.exe"
+            },
+            {
+              "label": "Consulta les versions publicades",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/releases"
             },
             {
               "label": "Guia tècnica de compilació",
@@ -904,11 +944,19 @@
           ]
         },
         {
-          "heading": "Instal·la el teu bundle Flatpak",
+          "heading": "Instal·la Umbral a Linux amb Flatpak",
           "paragraphs": [
-            "Amb Flatpak i el runtime necessari disponibles, executa això des de l’arrel del checkout amb el bundle acabat de generar. No és una descàrrega pública d’aquesta web."
+            "Amb Flatpak i l’entorn d’execució necessari disponibles, baixa el fitxer .flatpak i executa aquestes ordres des de la carpeta on l’has desat."
           ],
-          "code": "flatpak install --user dist/umbral-linux-x86_64.flatpak\nflatpak run io.github.martin08abm.umbralbrowser",
+          "code": "flatpak install --user ./umbral-linux-x86_64.flatpak\nflatpak run io.github.martin08abm.umbralbrowser",
+          "links": []
+        },
+        {
+          "heading": "Instal·la Umbral a Windows",
+          "paragraphs": [
+            "Baixa umbral-windows-x86_64-installer.exe des de GitHub Releases, obre’l i segueix els passos de l’instal·lador."
+          ],
+          "code": null,
           "links": []
         },
         {
@@ -923,9 +971,9 @@
         {
           "heading": "Actualitza manualment",
           "paragraphs": [
-            "Les actualitzacions automàtiques del navegador no estan operatives. Abans de substituir un paquet, tanca Umbral i fes una còpia del perfil. Compila o aconsegueix un bundle més recent de confiança. Reinstal·lar conserva les dades si no utilitzes --delete-data. Comprova l’identificador de compilació a about:support; el nom del paquet pot continuar sent 1.0.0."
+            "Tanca Umbral i fes una còpia del perfil. A Linux, baixa el .flatpak més recent i executa l’ordre des de la carpeta de baixades. A Windows, baixa i executa l’instal·lador .exe de la versió nova. Pots comprovar la versió instal·lada a about:support."
           ],
-          "code": "flatpak uninstall --user io.github.martin08abm.umbralbrowser\nflatpak install --user dist/umbral-linux-x86_64.flatpak",
+          "code": "flatpak install --user --reinstall ./umbral-linux-x86_64.flatpak",
           "links": []
         },
         {
