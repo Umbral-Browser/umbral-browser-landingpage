@@ -31,10 +31,12 @@ for (const file of pages) {
     assert.match(scripts[0], /data-domains="umbral-browser\.org,www\.umbral-browser\.org"/);
   }
   if (relative === 'index.html' || relative === 'en/index.html' || relative === 'ca/index.html') {
-    for (const platform of ['linux-flatpak', 'windows-exe']) {
-      assert.match(html, new RegExp(`<a\\b[^>]*data-umami-event="download"[^>]*data-umami-event-platform="${platform}"`), relative);
-    }
+    assert.match(html, /<a\b[^>]*data-umami-event="download"[^>]*data-umami-event-platform="linux-flatpak"/, relative);
   }
+  if (/^(?:(?:en|ca)\/)?(?:install\/)?index\.html$/.test(relative)) {
+    assert.ok(html.includes('href="https://github.com/Umbral-Browser/umbral-browser/releases/latest/download/umbral-linux-x86_64.flatpak"'), relative+' must download the Flatpak from the latest GitHub release');
+  }
+  assert.doesNotMatch(html, /umbral-windows-x86_64-installer\.exe|data-umami-event-platform="windows-exe"/, relative+' must not advertise an unavailable download');
   const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(match=>match[1]);
   assert.equal(new Set(ids).size,ids.length,relative+' has duplicate IDs');
   for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
