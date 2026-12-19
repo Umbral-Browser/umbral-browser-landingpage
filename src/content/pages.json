@@ -61,17 +61,13 @@
         {
           "heading": "Descargas disponibles",
           "paragraphs": [
-            "Descarga el archivo .flatpak para Linux x86_64 o el instalador .exe experimental para Windows x86_64 desde GitHub Releases. Umbral no está disponible en Flathub."
+            "Descarga el archivo .flatpak para Linux x86_64 desde GitHub Releases. Umbral no está disponible en Flathub."
           ],
           "code": null,
           "links": [
             {
               "label": "Descargar Flatpak para Linux x86_64",
               "href": "https://github.com/Umbral-Browser/umbral-browser/releases/latest/download/umbral-linux-x86_64.flatpak"
-            },
-            {
-              "label": "Descargar instalador para Windows x86_64",
-              "href": "https://github.com/Umbral-Browser/umbral-browser/releases/latest/download/umbral-windows-x86_64-installer.exe"
             },
             {
               "label": "Ver versiones publicadas",
@@ -94,7 +90,7 @@
         {
           "heading": "Instalar en Windows",
           "paragraphs": [
-            "Descarga umbral-windows-x86_64-installer.exe desde GitHub Releases, ábrelo y sigue los pasos del instalador."
+            "El instalador de Windows x86_64 aún no está disponible. Se añadirá a GitHub Releases tras las pruebas."
           ],
           "code": null,
           "links": []
@@ -111,7 +107,7 @@
         {
           "heading": "Actualizar manualmente",
           "paragraphs": [
-            "Cierra Umbral y haz una copia de tu perfil. En Linux, descarga el .flatpak más reciente y ejecuta el comando desde la carpeta de descarga. En Windows, descarga y ejecuta el instalador .exe de la nueva versión. Puedes comprobar la versión instalada en about:support."
+            "Cierra Umbral y haz una copia de tu perfil. En Linux, descarga el .flatpak más reciente y ejecuta el comando desde la carpeta de descarga. Puedes comprobar la versión instalada en about:support."
           ],
           "code": "flatpak install --user --reinstall ./umbral-linux-x86_64.flatpak",
           "links": []
@@ -169,7 +165,7 @@
           "heading": "Analítica de esta web",
           "paragraphs": [
             "Si se configura el identificador de Umami al compilar, esta web carga Umami Analytics desde stats.umbral-browser.org, descrito en el proyecto como autoalojado, para obtener estadísticas básicas de uso. Umami es una herramienta de analítica respetuosa con la privacidad; la landing no configura su uso para crear perfiles publicitarios. El script se incluye en las páginas y está configurado para registrar actividad solo en umbral-browser.org y www.umbral-browser.org. Sin identificador, no se incluye.",
-            "Los dos botones de descarga están marcados con el evento download y la propiedad platform: linux-flatpak o windows-exe. Esto mide clics, no confirma que la descarga se complete. El código de la landing no añade otros datos personalizados al evento. La página visitada, el navegador y la dirección IP pueden intervenir en las solicitudes; este repositorio no permite comprobar todos los datos procesados o conservados por Umami y el alojamiento.",
+            "El botón de descarga del Flatpak registra el evento download con platform: linux-flatpak. Esto mide clics, no confirma que la descarga se complete. El código de la landing no añade otros datos personalizados al evento. La página visitada, el navegador y la dirección IP pueden intervenir en las solicitudes; este repositorio no permite comprobar todos los datos procesados o conservados por Umami y el alojamiento.",
             "El código propio de esta web no establece cookies ni utiliza almacenamiento local o de sesión. El script de Umami se carga desde un servidor externo: su código y la configuración del servidor no están en este repositorio, por lo que estas notas no describen todo su posible uso de almacenamiento o registros."
           ],
           "code": null,
@@ -209,7 +205,7 @@
         {
           "heading": "Problemas conocidos",
           "paragraphs": [
-            "Las actualizaciones del navegador son manuales. Windows se ofrece como ZIP experimental. La firma de distribución y la publicación en Flathub siguen pendientes. El español del paquete completo y las integraciones nativas de gestores externos necesitan validación más amplia.",
+            "Las actualizaciones del navegador son manuales. Windows: pendiente de pruebas. La firma de distribución y la publicación en Flathub siguen pendientes. El español del paquete completo y las integraciones nativas de gestores externos necesitan validación más amplia.",
             "Las tarjetas ETP pueden tardar en registrar actividad y no cuentan bloqueos de uBO. La IA necesita un servidor y modelo activos. No hay una mejora de rendimiento demostrada frente a una referencia equivalente."
           ],
           "code": null,
@@ -365,7 +361,7 @@
         {
           "heading": "Siguiente etapa, sin fechas prometidas",
           "paragraphs": [
-            "Prioridad: mantenimiento de la base y entrega fiable de correcciones en Linux con Flatpak. Windows se ofrece como ZIP experimental y necesita actualización manual. También quedan pendientes firmas y actualizaciones de producción, accesibilidad, auditoría de conexiones y evaluación de Flathub."
+            "Prioridad: mantenimiento de la base y entrega fiable de correcciones en Linux con Flatpak. Windows: pendiente de pruebas. También quedan pendientes firmas y actualizaciones de producción, accesibilidad, auditoría de conexiones y evaluación de Flathub."
           ],
           "code": null,
           "links": []
@@ -437,7 +433,7 @@
         {
           "heading": "Start here",
           "paragraphs": [
-            "Umbral is a Zen fork based on Firefox. Linux with Flatpak is the primary platform; Windows is offered as an experimental ZIP with manual updates. This is not presented as a stable general release."
+            "Umbral is a Zen fork based on Firefox. Linux with Flatpak is the primary platform; Windows: testing pending. This is not presented as a stable general release."
           ],
           "code": null,
           "links": [
@@ -491,17 +487,13 @@
         {
           "heading": "Available downloads",
           "paragraphs": [
-            "Download the .flatpak file for Linux x86_64 or the experimental .exe installer for Windows x86_64 from GitHub Releases. Umbral is not available on Flathub."
+            "Download the Linux x86_64 .flatpak file from GitHub Releases. Umbral is not available on Flathub."
           ],
           "code": null,
           "links": [
             {
               "label": "Download Flatpak for Linux x86_64",
               "href": "https://github.com/Umbral-Browser/umbral-browser/releases/latest/download/umbral-linux-x86_64.flatpak"
-            },
-            {
-              "label": "Download the installer for Windows x86_64",
-              "href": "https://github.com/Umbral-Browser/umbral-browser/releases/latest/download/umbral-windows-x86_64-installer.exe"
             },
             {
               "label": "View published releases",
@@ -524,7 +516,7 @@
         {
           "heading": "Install on Windows",
           "paragraphs": [
-            "Download umbral-windows-x86_64-installer.exe from GitHub Releases, open it, and follow the installer prompts."
+            "The Windows x86_64 installer is not available yet. It will be added to GitHub Releases after testing."
           ],
           "code": null,
           "links": []
@@ -541,7 +533,7 @@
         {
           "heading": "Update manually",
           "paragraphs": [
-            "Close Umbral and back up your profile. On Linux, download the latest .flatpak and run the command from your download folder. On Windows, download and run the .exe installer for the new version. You can check the installed version in about:support."
+            "Close Umbral and back up your profile. On Linux, download the latest .flatpak and run the command from your download folder. You can check the installed version in about:support."
           ],
           "code": "flatpak install --user --reinstall ./umbral-linux-x86_64.flatpak",
           "links": []
@@ -639,7 +631,7 @@
         {
           "heading": "Known limitations",
           "paragraphs": [
-            "Browser updates are manual. Windows is offered as an experimental ZIP. Distribution signing and Flathub publication are pending. Full-package Spanish and external managers’ native integrations need broader validation.",
+            "Browser updates are manual. Windows: testing pending. Distribution signing and Flathub publication are pending. Full-package Spanish and external managers’ native integrations need broader validation.",
             "ETP cards can take time to record activity and do not count uBO blocks. AI requires a running server and model. No performance improvement over an equivalent baseline has been demonstrated."
           ],
           "code": null,
@@ -795,7 +787,7 @@
         {
           "heading": "Next stage, without promised dates",
           "paragraphs": [
-            "Priority: maintaining the base and reliably delivering fixes for Linux with Flatpak. Windows is offered as an experimental ZIP with manual updates. Production signing and updates, accessibility, connection auditing and evaluating Flathub also remain pending."
+            "Priority: maintaining the base and reliably delivering fixes for Linux with Flatpak. Windows: testing pending. Production signing and updates, accessibility, connection auditing and evaluating Flathub also remain pending."
           ],
           "code": null,
           "links": []
@@ -867,7 +859,7 @@
         {
           "heading": "Comença aquí",
           "paragraphs": [
-            "Umbral és un fork de Zen basat en Firefox. Linux amb Flatpak és la plataforma principal; Windows s’ofereix com a ZIP experimental amb actualitzacions manuals. No es presenta com una versió estable de distribució general."
+            "Umbral és un fork de Zen basat en Firefox. Linux amb Flatpak és la plataforma principal; Windows: pendent de proves. No es presenta com una versió estable de distribució general."
           ],
           "code": null,
           "links": [
@@ -921,17 +913,13 @@
         {
           "heading": "Descàrregues disponibles",
           "paragraphs": [
-            "Baixa el fitxer .flatpak per a Linux x86_64 o l’instal·lador .exe experimental per a Windows x86_64 des de GitHub Releases. Umbral no està disponible a Flathub."
+            "Baixa el fitxer .flatpak per a Linux x86_64 des de GitHub Releases. Umbral no està disponible a Flathub."
           ],
           "code": null,
           "links": [
             {
               "label": "Baixa el Flatpak per a Linux x86_64",
               "href": "https://github.com/Umbral-Browser/umbral-browser/releases/latest/download/umbral-linux-x86_64.flatpak"
-            },
-            {
-              "label": "Baixa l’instal·lador per a Windows x86_64",
-              "href": "https://github.com/Umbral-Browser/umbral-browser/releases/latest/download/umbral-windows-x86_64-installer.exe"
             },
             {
               "label": "Consulta les versions publicades",
@@ -954,7 +942,7 @@
         {
           "heading": "Instal·la Umbral a Windows",
           "paragraphs": [
-            "Baixa umbral-windows-x86_64-installer.exe des de GitHub Releases, obre’l i segueix els passos de l’instal·lador."
+            "L’instal·lador de Windows x86_64 encara no està disponible. S’afegirà a GitHub Releases després de les proves."
           ],
           "code": null,
           "links": []
@@ -971,7 +959,7 @@
         {
           "heading": "Actualitza manualment",
           "paragraphs": [
-            "Tanca Umbral i fes una còpia del perfil. A Linux, baixa el .flatpak més recent i executa l’ordre des de la carpeta de baixades. A Windows, baixa i executa l’instal·lador .exe de la versió nova. Pots comprovar la versió instal·lada a about:support."
+            "Tanca Umbral i fes una còpia del perfil. A Linux, baixa el .flatpak més recent i executa l’ordre des de la carpeta de baixades. Pots comprovar la versió instal·lada a about:support."
           ],
           "code": "flatpak install --user --reinstall ./umbral-linux-x86_64.flatpak",
           "links": []
@@ -1029,7 +1017,7 @@
           "heading": "Analítica d’aquest web",
           "paragraphs": [
             "Si es configura l’identificador d’Umami en compilar, aquest web carrega Umami Analytics des de stats.umbral-browser.org, descrit al projecte com a autoallotjat, per obtenir estadístiques bàsiques d’ús. Umami és una eina d’analítica respectuosa amb la privacitat; la landing no en configura l’ús per crear perfils publicitaris. L’script s’inclou a les pàgines i està configurat per registrar activitat només a umbral-browser.org i www.umbral-browser.org. Sense identificador, no s’inclou.",
-            "Els dos botons de descàrrega estan marcats amb l’esdeveniment download i la propietat platform: linux-flatpak o windows-exe. Això mesura clics, no confirma que la descàrrega es completi. El codi de la landing no afegeix altres dades personalitzades a l’esdeveniment. La pàgina visitada, el navegador i l’adreça IP poden intervenir en les peticions; aquest repositori no permet comprovar totes les dades processades o conservades per Umami i l’allotjament.",
+            "El botó de baixada del Flatpak registra l’esdeveniment download amb platform: linux-flatpak. Això mesura clics, no confirma que la descàrrega es completi. El codi de la landing no afegeix altres dades personalitzades a l’esdeveniment. La pàgina visitada, el navegador i l’adreça IP poden intervenir en les peticions; aquest repositori no permet comprovar totes les dades processades o conservades per Umami i l’allotjament.",
             "El codi propi d’aquest web no estableix galetes ni utilitza emmagatzematge local o de sessió. L’script d’Umami es carrega des d’un servidor extern: el seu codi i la configuració del servidor no són en aquest repositori, de manera que aquestes notes no descriuen tot el seu possible ús d’emmagatzematge o registres."
           ],
           "code": null,
@@ -1069,7 +1057,7 @@
         {
           "heading": "Limitacions conegudes",
           "paragraphs": [
-            "Les actualitzacions del navegador són manuals. Windows s’ofereix com a ZIP experimental. La signatura de distribució i la publicació a Flathub estan pendents. El castellà del paquet complet i les integracions natives de gestors externs necessiten una validació més àmplia.",
+            "Les actualitzacions del navegador són manuals. Windows: pendent de proves. La signatura de distribució i la publicació a Flathub estan pendents. El castellà del paquet complet i les integracions natives de gestors externs necessiten una validació més àmplia.",
             "Les targetes ETP poden trigar a registrar activitat i no compten bloquejos d’uBO. La IA necessita un servidor i un model actius. No s’ha demostrat una millora de rendiment respecte d’una referència equivalent."
           ],
           "code": null,
@@ -1225,7 +1213,7 @@
         {
           "heading": "Etapa següent, sense dates promeses",
           "paragraphs": [
-            "Prioritat: manteniment de la base i lliurament fiable de correccions a Linux amb Flatpak. Windows s’ofereix com a ZIP experimental i necessita actualitzacions manuals. També queden pendents signatures i actualitzacions de producció, accessibilitat, auditoria de connexions i avaluació de Flathub."
+            "Prioritat: manteniment de la base i lliurament fiable de correccions a Linux amb Flatpak. Windows: pendent de proves. També queden pendents signatures i actualitzacions de producció, accessibilitat, auditoria de connexions i avaluació de Flathub."
           ],
           "code": null,
           "links": []
