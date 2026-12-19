@@ -45,12 +45,12 @@
     "aicaption": "Panel real sin servidor configurado. La interfaz sigue en desarrollo.",
     "platformlabel": "El proyecto, hoy",
     "platformh": "Empieza por conocerlo.<br>Prueba con calma.",
-    "platformintro": "Linux x86_64 con Flatpak es la opción recomendada. Windows x86_64 tiene un instalador .exe experimental.",
+    "platformintro": "Linux x86_64 con Flatpak es la opción recomendada. Windows está pendiente de pruebas.",
     "intest": "Plataforma principal",
-    "pending": "Experimental",
+    "pending": "Pendiente de pruebas",
     "linux": "Flatpak para Linux x86_64, compilado y probado durante el desarrollo. Es la plataforma principal.",
     "guide": "Guía de compilación ↗",
-    "windows": "Instalador .exe experimental para Windows x86_64. Las actualizaciones son manuales.",
+    "windows": "El instalador de Windows x86_64 aún no está disponible. Se añadirá a GitHub Releases tras las pruebas.",
     "warning": "Los paquetes de prueba se descargan desde GitHub Releases. El navegador se actualiza manualmente; las extensiones tienen su propio mecanismo de actualización.",
     "faqlabel": "Sin letra pequeña escondida",
     "faqh": "Antes de cruzar<br>el umbral.",
@@ -70,9 +70,8 @@
     "language": "Idioma",
     "home": "Inicio",
     "q5": "¿Qué plataformas están disponibles?",
-    "a5": "Linux x86_64 con Flatpak es la opción recomendada. Windows x86_64 tiene un instalador .exe experimental.",
-    "downloadLinux": "Descargar para Linux (.flatpak) ↗",
-    "downloadWindows": "Descargar para Windows (.exe) ↗"
+    "a5": "Linux x86_64 con Flatpak es la opción recomendada. Windows está pendiente de pruebas.",
+    "downloadLinux": "Descargar para Linux (.flatpak) ↗"
   },
   "en": {
     "nav": "The browser",
@@ -120,12 +119,12 @@
     "aicaption": "Actual panel without a configured server. The interface is still in development.",
     "platformlabel": "The project, today",
     "platformh": "Get to know it.<br>Take your time testing.",
-    "platformintro": "Flatpak on Linux x86_64 is the recommended option. Windows x86_64 has an experimental .exe installer.",
+    "platformintro": "Flatpak on Linux x86_64 is the recommended option. Windows is pending testing.",
     "intest": "Primary platform",
-    "pending": "Experimental",
+    "pending": "Testing pending",
     "linux": "Flatpak for Linux x86_64, built and tested during development. This is the primary platform.",
     "guide": "Build guide ↗",
-    "windows": "Experimental .exe installer for Windows x86_64. Updates are manual.",
+    "windows": "The Windows x86_64 installer is not available yet. It will be added to GitHub Releases after testing.",
     "warning": "Test packages are available from GitHub Releases. Browser updates are manual; extensions have their own update mechanism.",
     "faqlabel": "No hidden fine print",
     "faqh": "Before you cross<br>the threshold.",
@@ -145,9 +144,8 @@
     "language": "Language",
     "home": "Home",
     "q5": "Which platforms are available?",
-    "a5": "Flatpak on Linux x86_64 is the recommended option. Windows x86_64 has an experimental .exe installer.",
-    "downloadLinux": "Download for Linux (.flatpak) ↗",
-    "downloadWindows": "Download for Windows (.exe) ↗"
+    "a5": "Flatpak on Linux x86_64 is the recommended option. Windows is pending testing.",
+    "downloadLinux": "Download for Linux (.flatpak) ↗"
   },
   "ca": {
     "nav": "El navegador",
@@ -195,12 +193,12 @@
     "aicaption": "Panell real sense servidor configurat. La interfície continua en desenvolupament.",
     "platformlabel": "El projecte, avui",
     "platformh": "Comença per conèixer-lo.<br>Prova’l amb calma.",
-    "platformintro": "Flatpak per a Linux x86_64 és l’opció recomanada. Windows x86_64 té un instal·lador .exe experimental.",
+    "platformintro": "Flatpak per a Linux x86_64 és l’opció recomanada. Windows està pendent de proves.",
     "intest": "Plataforma principal",
-    "pending": "Experimental",
+    "pending": "Pendent de proves",
     "linux": "Flatpak per a Linux x86_64, compilat i provat durant el desenvolupament. És la plataforma principal.",
     "guide": "Guia de compilació ↗",
-    "windows": "Instal·lador .exe experimental per a Windows x86_64. Les actualitzacions són manuals.",
+    "windows": "L’instal·lador de Windows x86_64 encara no està disponible. S’afegirà a GitHub Releases després de les proves.",
     "warning": "Els paquets de prova es poden baixar des de GitHub Releases. El navegador s’actualitza manualment; les extensions tenen el seu propi mecanisme d’actualització.",
     "faqlabel": "Sense lletra petita amagada",
     "faqh": "Abans de creuar<br>el llindar.",
@@ -220,8 +218,7 @@
     "language": "Idioma",
     "home": "Inici",
     "q5": "Quines plataformes estan disponibles?",
-    "a5": "Flatpak per a Linux x86_64 és l’opció recomanada. Windows x86_64 té un instal·lador .exe experimental.",
-    "downloadLinux": "Descarregar per a Linux (.flatpak) ↗",
-    "downloadWindows": "Descarregar per a Windows (.exe) ↗"
+    "a5": "Flatpak per a Linux x86_64 és l’opció recomanada. Windows està pendent de proves.",
+    "downloadLinux": "Descarregar per a Linux (.flatpak) ↗"
   }
 }
