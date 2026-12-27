@@ -21,9 +21,13 @@ for (const file of pages) {
   assert.match(html, /id="main-content"/, relative+' must provide skip target');
   assert.match(html, /rel="canonical"/, relative+' must have canonical metadata');
   assert.equal((html.match(/hreflang="(?:es|en|ca)"/g)||[]).length,6,relative+' needs alternate and picker links');
-  const scripts = [...html.matchAll(/<script\b[^>]*><\/script>/g)].map(match => match[0]);
+  const downloadsPage = /^(?:(?:en|ca)\/)?(?:install\/)?index\.html$/.test(relative);
+  const resolver = /<script\b[^>]*src="\/download\.js"[^>]*><\/script>/g;
+  assert.equal((html.match(resolver)||[]).length, downloadsPage ? 1 : 0, relative+' download resolver');
+  const otherHtml=html.replace(resolver,'');
+  const scripts = [...otherHtml.matchAll(/<script\b[^>]*><\/script>/g)].map(match => match[0]);
   assert.ok(scripts.length <= 1, relative+' must not include other scripts');
-  assert.equal((html.match(/<script\b/g)||[]).length, scripts.length, relative+' contains unexpected scripts');
+  assert.equal((otherHtml.match(/<script\b/g)||[]).length, scripts.length, relative+' contains unexpected scripts');
   if (scripts.length) {
     assert.match(scripts[0], /\bdefer\b/);
     assert.match(scripts[0], /src="https:\/\/stats\.umbral-browser\.org\/script\.js"/);
@@ -33,10 +37,13 @@ for (const file of pages) {
   if (relative === 'index.html' || relative === 'en/index.html' || relative === 'ca/index.html') {
     assert.match(html, /<a\b[^>]*data-umami-event="download"[^>]*data-umami-event-platform="linux-flatpak"/, relative);
   }
-  if (/^(?:(?:en|ca)\/)?(?:install\/)?index\.html$/.test(relative)) {
-    assert.ok(html.includes('href="https://github.com/Umbral-Browser/umbral-browser/releases/latest/download/umbral-linux-x86_64.flatpak"'), relative+' must download the Flatpak from the latest GitHub release');
+  if (downloadsPage) {
+    for (const platform of ['linux-flatpak','windows-exe']) {
+      const links = [...html.matchAll(/<a\b[^>]*>/g)].map(match=>match[0]);
+      assert.ok(links.some(link=>link.includes('href="https://github.com/Umbral-Browser/umbral-browser/releases/latest"') && link.includes(`data-umbral-download="${platform}"`)), relative+' must link to the current release for '+platform);
+    }
   }
-  assert.doesNotMatch(html, /umbral-windows-x86_64-installer\.exe|data-umami-event-platform="windows-exe"/, relative+' must not advertise an unavailable download');
+  assert.doesNotMatch(html, /releases\/latest\/download\/umbral-(?:linux|windows)-x86_64/, relative+' contains a stale asset URL');
   const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(match=>match[1]);
   assert.equal(new Set(ids).size,ids.length,relative+' has duplicate IDs');
   for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
