@@ -35,7 +35,7 @@ Rutas: `/` (español), `/en/` (inglés), `/ca/` (catalán). Cada idioma se gener
 
 ## Dominio
 
-La configuración usa `https://umbral-browser.org` como URL de ejemplo. Esto NO significa que el dominio esté registrado o disponible. Cámbialo en `astro.config.mjs` o compila así:
+El dominio canónico de producción es `https://www.umbral-browser.org`. El sitemap y los enlaces de idiomas se generan con esa URL. Para otro entorno, configura `SITE_URL` así:
 
 ```bash
 SITE_URL=https://tu-dominio.example npm run build
@@ -45,7 +45,7 @@ Los recursos y enlaces internos suponen alojamiento en la raíz del dominio, no 
 
 ## Analítica y descargas
 
-Para activar Umami autoalojado, configura `PUBLIC_UMAMI_WEBSITE_ID` con el ID del sitio en un archivo `.env` local o como variable de entorno del proveedor de alojamiento antes de ejecutar `npm run build`. Por ejemplo: `PUBLIC_UMAMI_WEBSITE_ID=tu-id npm run build`. Sin esa variable, no se incluye el tracker. Solo se activa en `umbral-browser.org` y `www.umbral-browser.org`. Los clics de descarga registran el evento `download` y la propiedad `platform`.
+Umami está desactivado temporalmente. Cuando el colector vuelva a responder correctamente, configura `PUBLIC_UMAMI_ENABLED=true` y `PUBLIC_UMAMI_WEBSITE_ID` antes de compilar; revisa también las notas públicas de privacidad. Sin ambas variables no se incluye el tracker. El script está limitado a `umbral-browser.org` y `www.umbral-browser.org`. Los clics de descarga de Linux y Windows registran el evento `download` y la propiedad `platform` tanto en portada como en instalación.
 
 Los botones enlazan a la última release de GitHub. Solo al pulsarlos, `public/download.js` consulta la API pública sin credenciales ni referrer y elige el asset x86_64 de la plataforma, con o sin versión en el nombre. Si falta, hay ambigüedad o falla la API, abre la página de la última release. Sin JavaScript se conserva ese enlace; no hay peticiones de GitHub al cargar la página.
 
@@ -57,7 +57,7 @@ En Cloudflare Pages, Netlify u otro alojamiento estático: comando `npm run buil
 
 Puedes sustituirlas por capturas más recientes con los mismos nombres. Ajusta también las dimensiones y pies de foto en `Landing.astro` si corresponde.
 
-Se presenta Linux con Flatpak como plataforma principal y Windows como instalador .exe experimental con actualización manual. No se anuncian descargas estables, anonimato, resultados de rendimiento ni estadísticas de uBO que el producto no ofrece.
+Se presenta Linux con Flatpak como plataforma principal y Windows como instalador .exe experimental con actualización manual. Se documenta la versión publicada 1.0.4 sin prometer estabilidad general, anonimato, mejoras de rendimiento no verificadas ni estadísticas de uBO que el producto no ofrece.
 
 ## Créditos
 
@@ -92,7 +92,7 @@ Las comprobaciones son estáticas; no sustituyen una revisión visual, una prueb
 
 ### Reportes y contactos
 
-Los botones de ayuda preparan un issue con texto inicial en GitHub. No son un formulario alojado en esta web, no envían nada automáticamente y no sirven para divulgar vulnerabilidades. No se han configurado ni comprobado los ajustes privados del repositorio; la página de seguridad explica la alternativa sin revelar detalles. Falta definir un contacto privado real de moderación antes de una apertura comunitaria amplia.
+Los botones de ayuda preparan un issue con texto inicial en GitHub. No son un formulario alojado en esta web, no envían nada automáticamente y no sirven para divulgar vulnerabilidades. La opción de reporte privado en el repositorio de Umbral se comprobó el 27 de diciembre de 2026; la página de seguridad explica la alternativa si deja de estar disponible. Falta definir un contacto privado real de moderación antes de una apertura comunitaria amplia.
 
 ### Archivos para llevar al repositorio del navegador
 

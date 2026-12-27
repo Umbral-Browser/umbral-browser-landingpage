@@ -8,5 +8,5 @@ const slugs:PageSlug[]=['docs','help','privacy','security','conduct','contribute
 ---
 <footer class="site-footer">
  <div><a class="brand" href={pagePath(lang)}>UMBRAL</a><p>{t.author}</p><p>{ui[lang].note}</p></div>
- <div class="footer-links">{slugs.map(slug => <a href={pagePath(lang,slug)}>{getPage(lang,slug).title}</a>)}<a href="https://github.com/Martin08ABM/umbral-browser">GitHub ↗</a></div>
+ <div class="footer-links">{slugs.map(slug => <a href={pagePath(lang,slug)}>{getPage(lang,slug).title}</a>)}<a href="https://github.com/Umbral-Browser/umbral-browser">GitHub ↗</a></div>
 </footer>

@@ -9,7 +9,10 @@ const plainHeading = t.heading.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
 const title = pageTitle ? `${pageTitle} — Umbral` : `Umbral — ${plainHeading}`;
 const canonicalURL = new URL(pagePath(lang,page), Astro.site);
 const descriptionText = description || t.intro;
-const umamiWebsiteId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID?.trim();
+// Leave analytics off unless the operator explicitly enables it after restoring the collector.
+const umamiWebsiteId = import.meta.env.PUBLIC_UMAMI_ENABLED === "true"
+  ? import.meta.env.PUBLIC_UMAMI_WEBSITE_ID?.trim()
+  : undefined;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -25,6 +28,7 @@ const umamiWebsiteId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID?.trim();
     <meta property="og:image" content={new URL('/umbral-home-real.png', Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="sitemap" href="/sitemap.xml" />
     <link rel="icon" href="/icon.png" />
     {languages.map(({ code }) => <link rel="alternate" hreflang={code} href={new URL(pagePath(code,page), Astro.site)} />)}
     <link rel="alternate" hreflang="x-default" href={new URL(pagePath('es',page), Astro.site)} />

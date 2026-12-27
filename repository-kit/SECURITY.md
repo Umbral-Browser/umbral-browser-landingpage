@@ -6,7 +6,7 @@ Umbral Browser is experimental. There is no guaranteed support window, response 
 
 Do not disclose exploit details, credentials, or third-party data in public issues or pull requests.
 
-Use **Security → Report a vulnerability** in [Umbral's repository](https://github.com/Martin08ABM/umbral-browser/security) **if private vulnerability reporting is enabled**. This document does not enable that GitHub feature.
+Use **Security → Report a vulnerability** in [Umbral's repository](https://github.com/Umbral-Browser/umbral-browser/security) **if private vulnerability reporting is enabled**. This document does not enable that GitHub feature.
 
 If it is unavailable, open an issue asking only for a private security contact, without technical details. Wait for a verified private route before sharing the report. No dedicated security email is configured by this draft.
 
