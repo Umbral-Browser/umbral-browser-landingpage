@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 const toolbarEntrypoint = 'astro/runtime/client/dev-toolbar/entrypoint.js';
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://umbral-browser.org',
+  site: process.env.SITE_URL || 'https://www.umbral-browser.org',
   output: 'static',
   trailingSlash: 'always',
   devToolbar: { enabled: false },
