@@ -7,20 +7,25 @@
         {
           "heading": "Empieza por aquí",
           "paragraphs": [
-            "Umbral es un fork de Zen basado en Firefox. Linux x86_64 es la plataforma probada durante el desarrollo; no se presenta como una versión estable para distribución general."
+            "Umbral es un fork de Zen basado en Firefox. La versión publicada 1.0.4 ofrece Flatpak para Linux x86_64 e instalador .exe experimental para Windows x86_64. Consulta las notas y las limitaciones de las pruebas."
           ],
           "code": null,
           "links": [
             {
               "label": "Instalación y actualizaciones",
               "href": "install"
+            },
+            {
+              "label": "Notas de la versión 1.0.4",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/releases/tag/v1.0.4"
             }
           ]
         },
         {
           "heading": "Personaliza tu inicio",
           "paragraphs": [
-            "Añade tus propios accesos, edita su nombre y dirección, ordénalos o elimínalos. No se añaden sitios automáticamente. Las tarjetas inferiores muestran registros ETP y el estado de uBlock Origin."
+            "Añade tus propios accesos, edita su nombre y dirección, ordénalos o elimínalos. No se añaden sitios automáticamente. Las tarjetas inferiores muestran registros ETP y el estado de uBlock Origin.",
+            "En Ajustes → Versiones e inicio puedes limitar las estadísticas acumuladas de rastreo al perfil actual o incluir los registrados. No se contabilizan anuncios ni cookies como rastreadores. La limpieza de espacios de anuncios es opcional, por dominio exacto; recarga la página tras cambiar la lista."
           ],
           "code": null,
           "links": []
@@ -38,7 +43,8 @@
           "paragraphs": [
             "Actívala en la bienvenida o en Preferencias → IA local. Su botón abre el panel aunque todavía no haya un modelo configurado. La elección es opcional y empieza desactivada.",
             "Ejecuta un servidor local compatible con la API de OpenAI, configura su dirección base y el nombre exacto del modelo, y guarda. Por ejemplo, http://127.0.0.1:1234/v1 si tu servidor escucha ahí. Umbral añade /chat/completions; no incluyas esa ruta en la dirección base. La clave API es opcional según tu servidor.",
-            "Solo se envía una solicitud al mandar un mensaje. Puedes cancelar la petición, ocultar o redimensionar el panel y borrar la conversación. Umbral no descarga ni ejecuta el modelo."
+            "La conversación se envía al pulsar Enviar; puedes cancelar la petición, ocultar o redimensionar el panel y borrar conversaciones. Umbral no descarga ni ejecuta modelos.",
+            "El selector de modelos de Ollama consulta modelos locales cuando lo solicitas. Puedes añadir una selección o texto de página como borrador editable, revisarlo y enviarlo. La conversación normal comparte historial entre ventanas; en Ajustes → IA local puedes elegir memoria hasta salir, retención por inactividad de 1 a 3650 días o indefinida. El historial persistente se guarda sin cifrar en el perfil; elimina lo que ya no necesites. Las ventanas privadas comparten un historial separado en memoria que se borra al cerrar la última."
           ],
           "code": null,
           "links": []
@@ -48,6 +54,14 @@
           "paragraphs": [
             "Las nuevas pestañas heredan el contenedor activo; sin pestaña útil, se recurre al último usado en ese espacio. Puedes seleccionar otro desde el desplegable. Los contenedores separan contextos de sesión, no proporcionan anonimato.",
             "uBO mantiene su panel original junto a la barra. En Preferencias puedes dejar de recibir ofertas para guardar contraseñas sin desactivar el autocompletado ni borrar claves existentes. Algunas integraciones de gestores externos con programas del equipo requieren soporte específico en Flatpak."
+          ],
+          "code": null,
+          "links": []
+        },
+        {
+          "heading": "Avisos de versiones",
+          "paragraphs": [
+            "En Ajustes → Versiones e inicio puedes activar el aviso opcional de releases estables. Una vez autorizado, consulta GitHub por HTTPS como máximo cada 24 horas mientras el navegador está abierto y muestra un aviso descartable. No descarga ni instala actualizaciones por sí solo."
           ],
           "code": null,
           "links": []
@@ -79,23 +93,28 @@
             },
             {
               "label": "Guía técnica de compilación",
-              "href": "https://github.com/Martin08ABM/umbral-browser/blob/main/docs/test-builds.md"
+              "href": "https://github.com/Umbral-Browser/umbral-browser/blob/main/docs/test-builds.md"
             }
           ]
         },
         {
           "heading": "Instalar en Linux con Flatpak",
           "paragraphs": [
-            "Con Flatpak y el entorno de ejecución requerido disponibles, descarga el archivo .flatpak y ejecuta estos comandos desde la carpeta donde lo guardaste.",
+            "Instala Flatpak con el gestor de paquetes de tu distribución. Para 1.0.4, añade el remoto Flathub para las dependencias (runtime y BaseApp 25.08); Umbral se instala desde el archivo local descargado, no desde Flathub.",
             "Sustituye NOMBRE_DEL_ARCHIVO.flatpak por el nombre del archivo descargado."
           ],
-          "code": "flatpak install --user ./NOMBRE_DEL_ARCHIVO.flatpak\nflatpak run io.github.martin08abm.umbralbrowser",
-          "links": []
+          "code": "flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo\nflatpak install --user flathub org.freedesktop.Platform//25.08 org.mozilla.firefox.BaseApp//25.08\nflatpak install --user ./NOMBRE_DEL_ARCHIVO.flatpak\nflatpak run io.github.martin08abm.umbralbrowser",
+          "links": [
+            {
+              "label": "Requisitos y notas de Flatpak",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/blob/v1.0.4/docs/test-builds.md#linux-x86_64-direct-flatpak-test-bundle"
+            }
+          ]
         },
         {
           "heading": "Instalar en Windows",
           "paragraphs": [
-            "Descarga el instalador .exe experimental de Windows x86_64 y ejecútalo. Las pruebas nativas de Windows siguen pendientes. Conserva una copia de tu perfil antes de actualizar."
+            "Descarga el instalador .exe experimental para Windows x86_64 desde GitHub Releases. Comprueba el nombre y la suma SHA-256 publicada junto al archivo. Ejecuta el instalador según las restricciones de Windows; no omitas advertencias de seguridad. Las pruebas del binario y las pruebas completas del asistente de instalación, actualización y desinstalación no son equivalentes. Conserva una copia de tu perfil."
           ],
           "code": null,
           "links": [
@@ -118,7 +137,9 @@
           "heading": "Actualizar manualmente",
           "paragraphs": [
             "Cierra Umbral y haz una copia de tu perfil. En Linux, descarga el .flatpak más reciente y ejecuta el comando desde la carpeta de descarga. Puedes comprobar la versión instalada en about:support.",
-            "Sustituye NOMBRE_DEL_ARCHIVO.flatpak por el nombre del archivo descargado."
+            "Sustituye NOMBRE_DEL_ARCHIVO.flatpak por el nombre del archivo descargado.",
+            "En Ajustes → Versiones e inicio puedes activar el aviso opcional de releases estables. Una vez autorizado, consulta GitHub por HTTPS como máximo cada 24 horas mientras el navegador está abierto y muestra un aviso descartable. No descarga ni instala actualizaciones por sí solo.",
+            "En Windows, cierra Umbral, haz una copia de tu perfil y ejecuta el nuevo .exe. La ruta de actualización del instalador sigue pendiente de validación completa; si aparece un error, no borres tu perfil."
           ],
           "code": "flatpak install --user --reinstall ./NOMBRE_DEL_ARCHIVO.flatpak",
           "links": []
@@ -140,7 +161,7 @@
         {
           "heading": "El alcance de estas notas",
           "paragraphs": [
-            "Estas notas describen las funciones de Umbral conocidas a 4 de noviembre de 2026. No son una auditoría completa del tráfico de Firefox, una garantía de anonimato ni una certificación de cumplimiento normativo. Las decisiones de cada proveedor externo también cuentan."
+            "Estas notas describen las funciones documentadas de Umbral 1.0.4 (25 de diciembre de 2026). No son una auditoría completa del tráfico de Firefox, una garantía de anonimato ni una certificación de cumplimiento normativo. Los servidores externos tienen sus propias prácticas."
           ],
           "code": null,
           "links": []
@@ -148,26 +169,37 @@
         {
           "heading": "Protecciones y estadísticas",
           "paragraphs": [
-            "ETP estricto y FPP están activos; RFP permanece desactivado. uBlock Origin se distribuye sin modificar y mantiene sus propios filtros, controles y excepciones. La protección reduce parte del rastreo, pero una huella digital todavía puede ser distinguible.",
-            "Las tarjetas consultan solo agregados de rastreadores y cookies de rastreo clasificados por ETP, hoy y los seis días UTC anteriores. No son estadísticas de uBO, anuncios individuales ni solicitudes HTTP. Firefox excluye la actividad privada de ese registro persistente. La homepage recibe dos números y el estado de uBO, no URLs ni historial."
+            "ETP estricto y FPP son los valores de protección para perfiles nuevos; RFP permanece desactivado. uBlock Origin se distribuye sin modificar y mantiene sus propios filtros, controles y excepciones. Las protecciones reducen parte del rastreo, pero la huella puede seguir siendo distinguible.",
+            "La tarjeta de rastreadores consulta los registros acumulados clasificados por ETP de Firefox. Por defecto incluye el perfil activo y los registrados en el servicio de perfiles; el ajuste de perfil actual evita la consulta de otros perfiles. Se excluye la navegación privada. La página de inicio recibe el total, el alcance y el estado de uBlock Origin, no URLs, dominios ni historial. Ya no muestra un recuento de cookies ni de anuncios."
           ],
           "code": null,
-          "links": []
+          "links": [
+            {
+              "label": "Definición técnica de las métricas",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/blob/v1.0.4/src/browser/extensions/newtab/umbral-privacy-data.md"
+            }
+          ]
         },
         {
           "heading": "IA local y credenciales",
           "paragraphs": [
-            "La IA comienza desactivada. Activarla, abrir el panel o guardar ajustes no genera tráfico. Al enviar, el servidor configurado recibe el texto de la conversación; no se recopilan automáticamente pestañas, páginas, historial ni formularios. Revisa el texto que pegues y la configuración del servidor.",
-            "Las conversaciones viven en memoria, separadas por ventana y por navegación normal o privada. Ocultar el panel las conserva; puedes borrarlas. La clave se almacena mediante LoginManager, no en esta web. Un servidor local puede guardar sus propios logs: esa configuración queda fuera de Umbral."
+            "La IA comienza desactivada. Puedes consultar modelos de Ollama a petición explícita (conexión local), configurar un servidor compatible manualmente y preparar como borrador editable el texto o selección de una página. Al enviar, el servidor configurado recibe un contexto de hasta 40 mensajes y 32.000 caracteres, incluido el mensaje nuevo. No se envían automáticamente páginas, pestañas, historial de navegación ni formularios. Revisa el borrador y la configuración del servidor.",
+            "Las ventanas normales comparten conversaciones. Por defecto, se conservan en memoria hasta salir del navegador. La retención opcional por inactividad de 1 a 3650 días o indefinida guarda JSON sin cifrar en el perfil local. Puedes borrar una conversación o todas. Las ventanas privadas usan un historial separado en memoria que desaparece al cerrar la última ventana privada. La clave API se guarda mediante LoginManager, vinculada al endpoint; el servidor puede conservar o reenviar entradas y respuestas."
           ],
           "code": null,
-          "links": []
+          "links": [
+            {
+              "label": "Notas de validación de IA",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/blob/v1.0.4/docs/umbral-features-validation.md"
+            }
+          ]
         },
         {
           "heading": "Conexiones externas",
           "paragraphs": [
             "Tu buscador recibe tus consultas. SearXNG solo se contacta al confirmar el alta de instancia o usarlo para buscar; no se activan sugerencias remotas de esa instancia. uBO puede descargar listas y las extensiones pueden consultar sus actualizaciones. Las páginas que visitas generan su propio tráfico.",
-            "No se ha completado una auditoría de todas las conexiones y servicios heredados de Firefox/Zen. No afirmamos «cero conexiones», «cero telemetría» ni que el modo privado o Flatpak eliminen todo rastreo. Las actualizaciones automáticas del navegador no están operativas; por ahora, las actualizaciones se hacen manualmente."
+            "En 1.0.4 la telemetría general y el envío separado de informes de uso están desactivados y bloqueados. Esto no equivale a «cero conexiones»: Remote Settings, extensiones, listas de filtros y otros servicios heredados todavía pueden usar la red. No se ha completado una auditoría de todas sus conexiones.",
+            "En Ajustes → Versiones e inicio puedes activar el aviso opcional de releases estables. Una vez autorizado, consulta GitHub por HTTPS como máximo cada 24 horas mientras el navegador está abierto y muestra un aviso descartable. No descarga ni instala actualizaciones por sí solo."
           ],
           "code": null,
           "links": []
@@ -175,9 +207,9 @@
         {
           "heading": "Analítica de esta web",
           "paragraphs": [
-            "Si se configura el identificador de Umami al compilar, esta web carga Umami Analytics desde stats.umbral-browser.org, descrito en el proyecto como autoalojado, para obtener estadísticas básicas de uso. Umami es una herramienta de analítica respetuosa con la privacidad; la landing no configura su uso para crear perfiles publicitarios. El script se incluye en las páginas y está configurado para registrar actividad solo en umbral-browser.org y www.umbral-browser.org. Sin identificador, no se incluye.",
-            "El botón de descarga del Flatpak registra el evento download con platform: linux-flatpak. Esto mide clics, no confirma que la descarga se complete. El código de la landing no añade otros datos personalizados al evento. La página visitada, el navegador y la dirección IP pueden intervenir en las solicitudes; este repositorio no permite comprobar todos los datos procesados o conservados por Umami y el alojamiento.",
-            "El código propio de esta web no establece cookies ni utiliza almacenamiento local o de sesión. El script de Umami se carga desde un servidor externo: su código y la configuración del servidor no están en este repositorio, por lo que estas notas no describen todo su posible uso de almacenamiento o registros."
+            "La integración con Umami está temporalmente desactivada mientras el servidor de analítica no está disponible. Si se reactiva, la web cargará el script de stats.umbral-browser.org únicamente si se configura de forma explícita al compilar.",
+            "Cuando esté activa, registra visitas y eventos de clic en descargas para Linux y Windows; no demuestra que se complete la descarga. El código de la web no añade otros datos personalizados al evento. El navegador, la IP y la página pueden intervenir en las solicitudes; la configuración y retención del servidor no son verificables desde este repositorio.",
+            "El código propio de la landing no establece cookies ni utiliza almacenamiento local o de sesión. El script externo y el alojamiento tienen sus propias prácticas."
           ],
           "code": null,
           "links": []
@@ -216,8 +248,8 @@
         {
           "heading": "Problemas conocidos",
           "paragraphs": [
-            "Las actualizaciones del navegador son manuales. Windows: pendiente de pruebas. La firma de distribución y la publicación en Flathub siguen pendientes. El español del paquete completo y las integraciones nativas de gestores externos necesitan validación más amplia.",
-            "Las tarjetas ETP pueden tardar en registrar actividad y no cuentan bloqueos de uBO. La IA necesita un servidor y modelo activos. No hay una mejora de rendimiento demostrada frente a una referencia equivalente."
+            "El navegador no se actualiza automáticamente; puedes activar avisos de versiones estables. El instalador de Windows es experimental; las pruebas completas de instalación y actualización siguen pendientes. Flathub no aloja Umbral. Las integraciones nativas de gestores externos y la accesibilidad necesitan más validación.",
+            "El contador ETP puede tardar en registrar actividad y no cuenta bloqueos de uBO. Si la IA no responde, verifica el servidor, endpoint y modelo; los avisos de versiones no instalan nada. No se afirma una mejora de rendimiento general sin pruebas comparables."
           ],
           "code": null,
           "links": []
@@ -225,7 +257,7 @@
         {
           "heading": "Si la IA o las extensiones no aparecen",
           "paragraphs": [
-            "Comprueba que instalaste el paquete regenerado y no solo compilaste engine/. La versión del archivo puede seguir siendo 1.0.0: usa el ID de compilación. La IA debe poder abrir el panel sin modelo; las extensiones deben conservar su ubicación elegida. Si esto falla, es una regresión que puedes reportar."
+            "Comprueba que instalaste el paquete correspondiente a la release, no solo el árbol engine/. En about:support anota la versión del navegador y el ID de compilación; los builds antiguos pueden tener etiquetas ambiguas. La IA debe abrirse sin modelo y las extensiones conservar su ubicación. Si falla, repórtalo con pasos reproducibles."
           ],
           "code": null,
           "links": []
@@ -239,14 +271,17 @@
         {
           "heading": "Reportes privados",
           "paragraphs": [
-            "No publiques detalles de explotación, secretos ni datos de terceros en un issue normal. En la pestaña Security de GitHub, usa «Report a vulnerability» si está habilitado. Su disponibilidad no se ha comprobado ni activado desde esta web.",
-            "Si el canal privado no aparece, abre solo una petición de contacto de seguridad, sin describir la vulnerabilidad. No se publica un correo inventado ni se promete un tiempo de respuesta."
+            "No publiques detalles de explotación, secretos ni datos de terceros en un issue normal. Usa «Report a vulnerability» en Security del repositorio de Umbral. Se comprobó que esta opción está disponible el 27 de diciembre de 2026; GitHub requiere iniciar sesión. Si deja de estar disponible, pide contacto privado sin revelar detalles."
           ],
           "code": null,
           "links": [
             {
+              "label": "Reportar vulnerabilidad de forma privada",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/security/advisories/new"
+            },
+            {
               "label": "Seguridad del repositorio",
-              "href": "https://github.com/Martin08ABM/umbral-browser/security"
+              "href": "https://github.com/Umbral-Browser/umbral-browser/security"
             },
             {
               "label": "Cómo funciona el reporte privado en GitHub",
@@ -265,10 +300,15 @@
         {
           "heading": "Estado de mantenimiento",
           "paragraphs": [
-            "Umbral es experimental. No existe todavía un calendario garantizado de correcciones, una matriz de versiones soportadas ni un canal operativo de actualización del navegador. Heredar Firefox no basta: incorporar y distribuir sus correcciones sigue siendo responsabilidad del proyecto."
+            "Umbral es experimental. No hay un calendario garantizado de correcciones ni una matriz de versiones soportadas. La 1.0.4 se basa en Zen 1.26b y Firefox 162.0 según las fuentes fijadas. Las notificaciones opcionales no instalan actualizaciones; consulta las releases y los avisos de seguridad. Heredar Firefox no implica incorporar automáticamente todas sus correcciones."
           ],
           "code": null,
-          "links": []
+          "links": [
+            {
+              "label": "Bases del motor",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/blob/v1.0.4/docs/engine-source-bases.md"
+            }
+          ]
         }
       ]
     },
@@ -372,7 +412,7 @@
         {
           "heading": "Siguiente etapa, sin fechas prometidas",
           "paragraphs": [
-            "Prioridad: mantenimiento de la base y entrega fiable de correcciones en Linux con Flatpak. Windows: pendiente de pruebas. También quedan pendientes firmas y actualizaciones de producción, accesibilidad, auditoría de conexiones y evaluación de Flathub."
+            "Prioridad: mantenimiento de la base y entrega fiable de correcciones. Linux cuenta con Flatpak y Windows con instalador .exe experimental. Quedan pendientes más pruebas del instalador, firma de distribución, accesibilidad, auditoría de conexiones y evaluación de Flathub."
           ],
           "code": null,
           "links": []
@@ -386,7 +426,7 @@
           "links": [
             {
               "label": "Repositorio de Umbral",
-              "href": "https://github.com/Martin08ABM/umbral-browser"
+              "href": "https://github.com/Umbral-Browser/umbral-browser"
             },
             {
               "label": "Zen Browser",
@@ -409,26 +449,41 @@
       "intro": "Resumen de desarrollo; no sustituye las notas de una release publicada.",
       "sections": [
         {
-          "heading": "Estado a 4 de noviembre de 2026",
+          "heading": "Umbral 1.0.4 — 25 de diciembre de 2026",
           "paragraphs": [
-            "Se han generado paquetes Linux de prueba. No se asignan aquí tags, firmas o versiones estables nuevas. Las compilaciones pueden compartir el nombre 1.0.0; identifica cada prueba por su ID de compilación y commit cuando esté disponible."
+            "Publicados los paquetes Linux x86_64 Flatpak y Windows x86_64 .exe experimental. La base fijada es Zen 1.26b / Firefox 162.0.",
+            "IA local: historial de conversaciones opcional, retención configurable sin cifrar en el perfil, selector de modelos Ollama y borrador revisable de páginas o selecciones; historial privado temporal separado.",
+            "Privacidad y experiencia: telemetría general e informes de uso bloqueados, estadísticas ETP acumuladas con selección de alcance, mejoras de uBlock Origin, accesos sincronizados entre ventanas, limpieza opcional de espacios publicitarios y ajustes de interfaz. Avisos de versiones estables opcionales, sin descarga ni instalación automática."
           ],
           "code": null,
-          "links": []
+          "links": [
+            {
+              "label": "Notas oficiales de la release",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/releases/tag/v1.0.4"
+            },
+            {
+              "label": "Versiones anteriores y descargas",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/releases"
+            }
+          ]
         },
         {
-          "heading": "Cambios implementados y probados",
+          "heading": "Pruebas y estado",
           "paragraphs": [
-            "Homepage y accesos locales; métricas ETP; uBO original; buscador SearXNG opcional; herencia de contenedores; bienvenida propia; General sin accesos de cuenta y Sync; ofertas de guardado separadas del autocompletado; panel de IA local opcional.",
-            "Se corrigieron la visibilidad de extensiones al terminar la bienvenida y el botón de IA que Zen trasladaba a una zona oculta. La IA puede abrirse sin configurar servidor. Las pruebas de desarrollo cubrieron perfiles temporales; el usuario también confirmó envío y recepción con su servidor real. Esto no equivale a una matriz completa de modelos compatibles."
+            "La release describe pruebas de Flatpak en Linux y de funcionalidades con servidores simulados. Las notas de validación distinguen pruebas locales, Wine y el entorno de compilación; no sustituyen pruebas completas de instalador en un Windows real. No se afirma una mejora general de rendimiento sin una referencia comparable."
           ],
           "code": null,
-          "links": []
+          "links": [
+            {
+              "label": "Validación técnica",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/blob/v1.0.4/docs/umbral-features-validation.md"
+            }
+          ]
         },
         {
-          "heading": "Pendiente",
+          "heading": "Sigue pendiente",
           "paragraphs": [
-            "Infraestructura y claves de producción, actualización manual del ZIP experimental de Windows, validación más amplia de idioma y accesibilidad, y mejoras de interfaz del panel de IA. No se ha demostrado una mejora de rendimiento."
+            "Validación completa del instalador en Windows (instalación limpia, actualización y desinstalación), firmas de distribución, auditoría de conexiones heredadas, accesibilidad y evaluación de Flathub."
           ],
           "code": null,
           "links": []
@@ -444,20 +499,25 @@
         {
           "heading": "Start here",
           "paragraphs": [
-            "Umbral is a Zen fork based on Firefox. Linux with Flatpak is the primary platform; Windows: testing pending. This is not presented as a stable general release."
+            "Umbral is a Zen fork based on Firefox. Published version 1.0.4 offers a Linux x86_64 Flatpak and an experimental Windows x86_64 .exe installer. See the release notes and testing limits."
           ],
           "code": null,
           "links": [
             {
               "label": "Installation and updates",
               "href": "install"
+            },
+            {
+              "label": "Version 1.0.4 release notes",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/releases/tag/v1.0.4"
             }
           ]
         },
         {
           "heading": "Make the homepage yours",
           "paragraphs": [
-            "Add your own shortcuts, edit their names and addresses, reorder or remove them. Sites are not added automatically. The cards below show ETP records and uBlock Origin status."
+            "Add your own shortcuts, edit their names and addresses, reorder or remove them. Sites are not added automatically. The cards below show ETP records and uBlock Origin status.",
+            "In Settings → Versions and Home, choose accumulated tracking statistics for the current profile or registered profiles. The counter does not count ads or cookies as trackers. Ad-spacing cleanup is optional for exact hostnames; reload after changing the list."
           ],
           "code": null,
           "links": []
@@ -475,7 +535,8 @@
           "paragraphs": [
             "Enable it in onboarding or Settings → Local AI. Its button opens the panel even before a model is configured. It is optional and off by default.",
             "Run a local server compatible with the OpenAI API, configure its base URL and exact model name, then save. For example, http://127.0.0.1:1234/v1 if your server listens there. Umbral appends /chat/completions; do not include that path in the base URL. The API key is optional depending on your server.",
-            "A request is made only when you send a message. You can cancel it, hide or resize the panel, and clear the conversation. Umbral does not download or run the model."
+            "Conversation text is sent when you press Send; you can cancel the request, hide or resize the panel and delete conversations. Umbral does not download or run models.",
+            "The Ollama model picker requests local models when you ask. Add a selection or page text as an editable draft, review it and send it. Normal windows share chat history. In Settings → Local AI choose memory until exit, 1–3650 days of inactivity retention, or indefinite retention. Saved history is unencrypted in the profile; delete what you no longer need. Private windows share a separate memory-only history cleared when the last private window closes."
           ],
           "code": null,
           "links": []
@@ -485,6 +546,14 @@
           "paragraphs": [
             "New tabs inherit the active container; without a usable tab, the last used in that workspace is used. Select another from the dropdown. Containers separate session contexts; they do not provide anonymity.",
             "uBO keeps its original popup beside the address bar. Settings let you stop password-saving offers without disabling autofill or deleting existing passwords. Some external password-manager integrations with host apps need specific Flatpak support."
+          ],
+          "code": null,
+          "links": []
+        },
+        {
+          "heading": "Version notices",
+          "paragraphs": [
+            "In Settings → Versions and Home you can enable optional stable release notices. With consent, Umbral queries GitHub via HTTPS at most once every 24 hours while running and shows a dismissible notice. It never downloads or installs browser updates by itself."
           ],
           "code": null,
           "links": []
@@ -516,23 +585,28 @@
             },
             {
               "label": "Technical build guide",
-              "href": "https://github.com/Martin08ABM/umbral-browser/blob/main/docs/test-builds.md"
+              "href": "https://github.com/Umbral-Browser/umbral-browser/blob/main/docs/test-builds.md"
             }
           ]
         },
         {
           "heading": "Install on Linux with Flatpak",
           "paragraphs": [
-            "With Flatpak and the required runtime available, download the .flatpak file and run these commands from the folder where you saved it.",
+            "Install Flatpak using your distribution’s package manager. For 1.0.4, add Flathub for the required 25.08 runtime and BaseApp; Umbral itself is installed from the local downloaded bundle, not from Flathub.",
             "Replace NOMBRE_DEL_ARCHIVO.flatpak with the downloaded filename."
           ],
-          "code": "flatpak install --user ./NOMBRE_DEL_ARCHIVO.flatpak\nflatpak run io.github.martin08abm.umbralbrowser",
-          "links": []
+          "code": "flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo\nflatpak install --user flathub org.freedesktop.Platform//25.08 org.mozilla.firefox.BaseApp//25.08\nflatpak install --user ./NOMBRE_DEL_ARCHIVO.flatpak\nflatpak run io.github.martin08abm.umbralbrowser",
+          "links": [
+            {
+              "label": "Flatpak requirements and notes",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/blob/v1.0.4/docs/test-builds.md#linux-x86_64-direct-flatpak-test-bundle"
+            }
+          ]
         },
         {
           "heading": "Install on Windows",
           "paragraphs": [
-            "Download and run the experimental Windows x86_64 .exe installer. Native Windows testing is still pending. Back up your profile before upgrading."
+            "Download the experimental Windows x86_64 .exe installer from GitHub Releases. Verify its name and the published SHA-256 digest. Run the installer subject to Windows restrictions; do not bypass security warnings. Binary testing and full installer, upgrade and uninstall wizard validation are not equivalent. Back up your profile."
           ],
           "code": null,
           "links": [
@@ -555,7 +629,9 @@
           "heading": "Update manually",
           "paragraphs": [
             "Close Umbral and back up your profile. On Linux, download the latest .flatpak and run the command from your download folder. You can check the installed version in about:support.",
-            "Replace NOMBRE_DEL_ARCHIVO.flatpak with the downloaded filename."
+            "Replace NOMBRE_DEL_ARCHIVO.flatpak with the downloaded filename.",
+            "In Settings → Versions and Home you can enable optional stable release notices. With consent, Umbral queries GitHub via HTTPS at most once every 24 hours while running and shows a dismissible notice. It never downloads or installs browser updates by itself.",
+            "On Windows, close Umbral, back up your profile and run the new .exe. The installer upgrade path still needs full validation; if it fails, do not delete your profile."
           ],
           "code": "flatpak install --user --reinstall ./NOMBRE_DEL_ARCHIVO.flatpak",
           "links": []
@@ -577,7 +653,7 @@
         {
           "heading": "Scope of these notes",
           "paragraphs": [
-            "These notes describe known Umbral features as of 4 November 2026. They are not a full Firefox traffic audit, an anonymity guarantee, or a regulatory compliance certification. External providers’ own practices also matter."
+            "These notes describe documented features of Umbral 1.0.4 (25 December 2026). They are not a full Firefox traffic audit, an anonymity guarantee or a compliance certification. External servers have their own practices."
           ],
           "code": null,
           "links": []
@@ -585,26 +661,37 @@
         {
           "heading": "Protection and metrics",
           "paragraphs": [
-            "Strict ETP and FPP are enabled; RFP remains off. uBlock Origin is distributed unmodified with its own filters, controls and exceptions. Protection reduces some tracking, but a fingerprint may still be distinguishable.",
-            "Cards query only aggregate ETP-classified tracker and tracking-cookie records for today and the previous six UTC days. They are not uBO statistics, individual ads or HTTP requests. Firefox excludes private activity from this persistent record. The homepage receives two numbers and uBO status, not URLs or history."
+            "Strict ETP and FPP are protection defaults for new profiles; RFP remains disabled. uBlock Origin is distributed unmodified with its own filters, controls and exceptions. Protection reduces some tracking, but a fingerprint may still be distinguishable.",
+            "The tracker card reads accumulated records classified by Firefox ETP. By default it includes the active and registered profiles; selecting current profile only avoids reading other profiles. Private browsing is excluded. Home receives the total, scope and uBlock Origin state, not URLs, domains or history. It no longer displays cookie or ad counts."
           ],
           "code": null,
-          "links": []
+          "links": [
+            {
+              "label": "Technical metric definitions",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/blob/v1.0.4/src/browser/extensions/newtab/umbral-privacy-data.md"
+            }
+          ]
         },
         {
           "heading": "Local AI and credentials",
           "paragraphs": [
-            "AI starts disabled. Enabling it, opening the panel or saving settings generates no traffic. When you send, the configured server receives conversation text; tabs, pages, history and forms are not collected automatically. Review pasted text and your server configuration.",
-            "Conversations live in memory, separated by window and normal/private browsing. Hiding the panel retains them; you can clear them. The key is stored through LoginManager, not this website. A local server may keep its own logs: that configuration is outside Umbral."
+            "AI starts disabled. You can request the local Ollama model list, manually configure a compatible server and prepare page or selection text as an editable draft. On Send, the configured server receives a context of up to 40 messages and 32,000 characters including the new message. Pages, tabs, browsing history and forms are not sent automatically. Review the draft and server configuration.",
+            "Normal windows share conversations. By default they stay in memory until the browser exits. Optional inactivity retention of 1–3650 days or indefinite retention stores unencrypted JSON in the local profile. Delete one or all conversations. Private windows have separate memory-only history that disappears when the last private window closes. The API key is stored using LoginManager and bound to the endpoint; the server may retain or forward input and replies."
           ],
           "code": null,
-          "links": []
+          "links": [
+            {
+              "label": "AI validation notes",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/blob/v1.0.4/docs/umbral-features-validation.md"
+            }
+          ]
         },
         {
           "heading": "External connections",
           "paragraphs": [
             "Your search engine receives your queries. SearXNG is contacted when you confirm adding an instance or use it for search; remote suggestions from that instance are not enabled. uBO can download lists and extensions can check for updates. Pages you visit generate their own traffic.",
-            "A complete audit of inherited Firefox/Zen services and connections is not finished. We do not claim “zero connections”, “zero telemetry”, or that private browsing or Flatpak eliminates all tracking. Automatic browser updates are not operational; updates are currently manual."
+            "In 1.0.4 general telemetry and separate usage reporting are disabled and locked. That is not “zero connections”: Remote Settings, extensions, filter lists and other inherited services can still use the network. A full connection audit is not complete.",
+            "In Settings → Versions and Home you can enable optional stable release notices. With consent, Umbral queries GitHub via HTTPS at most once every 24 hours while running and shows a dismissible notice. It never downloads or installs browser updates by itself."
           ],
           "code": null,
           "links": []
@@ -612,9 +699,9 @@
         {
           "heading": "Website analytics",
           "paragraphs": [
-            "If an Umami website ID is configured at build time, this website loads Umami Analytics from stats.umbral-browser.org, described in the project as self-hosted, for basic usage statistics. Umami is a privacy-respecting analytics tool; the landing page does not configure it to create advertising profiles. The script is included on the pages and configured to record activity only on umbral-browser.org and www.umbral-browser.org. Without an ID, it is not included.",
-            "The two download buttons are marked with the download event and a platform property: linux-flatpak or windows-exe. This measures clicks, not completed downloads. The landing page code adds no other custom data to the event. The page visited, browser and IP address may be involved in requests; this repository cannot establish all data processed or retained by Umami and the hosting provider.",
-            "This website’s own code does not set cookies or use local or session storage. The Umami script is loaded from an external server: its code and server configuration are not in this repository, so these notes do not describe all of its possible storage or logging."
+            "The Umami integration is temporarily disabled while the analytics server is unavailable. If re-enabled, the website loads the script at stats.umbral-browser.org only when explicitly configured at build time.",
+            "When active, it records page visits and click events for Linux and Windows downloads, not completed downloads. The website code adds no other custom event data. Browser, IP address and page may be involved in requests; server configuration and retention cannot be verified from this repository.",
+            "The landing’s own code does not set cookies or use local or session storage. The external script and hosting service have their own practices."
           ],
           "code": null,
           "links": []
@@ -653,8 +740,8 @@
         {
           "heading": "Known limitations",
           "paragraphs": [
-            "Browser updates are manual. Windows: testing pending. Distribution signing and Flathub publication are pending. Full-package Spanish and external managers’ native integrations need broader validation.",
-            "ETP cards can take time to record activity and do not count uBO blocks. AI requires a running server and model. No performance improvement over an equivalent baseline has been demonstrated."
+            "The browser does not update automatically; optional stable version notices are available. The Windows installer is experimental; full installation and upgrade testing remains pending. Umbral is not hosted on Flathub. Native password-manager integrations and accessibility need further validation.",
+            "ETP records can appear with a delay and are not uBO block counts. If AI fails to respond, check the server, endpoint and model; release notices do not install anything. No general performance improvement is claimed without comparable tests."
           ],
           "code": null,
           "links": []
@@ -662,7 +749,7 @@
         {
           "heading": "If AI or extensions do not appear",
           "paragraphs": [
-            "Check that you installed the regenerated package rather than only building engine/. The filename version may remain 1.0.0: use the build ID. AI must be able to open its panel without a model; extensions should retain their chosen placement. Failure here is a regression you can report."
+            "Check that you installed the release package rather than only building engine/. In about:support record the application version and build ID; older builds may have ambiguous labels. AI should open without a model and extensions should retain their placement. Report reproducible failures."
           ],
           "code": null,
           "links": []
@@ -676,14 +763,17 @@
         {
           "heading": "Private reports",
           "paragraphs": [
-            "Do not publish exploit details, secrets or third-party data in a regular issue. In GitHub’s Security tab, use “Report a vulnerability” if enabled. Its availability has not been verified or enabled by this website.",
-            "If the private channel is absent, open only a security-contact request without describing the vulnerability. No invented email address or promised response time is provided."
+            "Do not publish exploitation details, secrets or third-party data in a normal issue. Use “Report a vulnerability” in the Umbral repository’s Security tab. The option was verified on 27 December 2026; GitHub requires sign-in. If it becomes unavailable, request private contact without disclosing details."
           ],
           "code": null,
           "links": [
             {
+              "label": "Report a vulnerability privately",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/security/advisories/new"
+            },
+            {
               "label": "Repository security",
-              "href": "https://github.com/Martin08ABM/umbral-browser/security"
+              "href": "https://github.com/Umbral-Browser/umbral-browser/security"
             },
             {
               "label": "How GitHub private reporting works",
@@ -702,10 +792,15 @@
         {
           "heading": "Maintenance status",
           "paragraphs": [
-            "Umbral is experimental. There is not yet a guaranteed patch schedule, supported-version matrix or operational browser update channel. Inheriting Firefox is not enough: integrating and distributing fixes remains the project’s responsibility."
+            "Umbral is experimental. There is no guaranteed patch schedule or supported-version matrix. 1.0.4 is based on Zen 1.26b and Firefox 162.0 according to pinned sources. Optional notifications do not install updates; consult releases and security notices. Inheriting Firefox does not automatically incorporate all its fixes."
           ],
           "code": null,
-          "links": []
+          "links": [
+            {
+              "label": "Engine source bases",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/blob/v1.0.4/docs/engine-source-bases.md"
+            }
+          ]
         }
       ]
     },
@@ -809,7 +904,7 @@
         {
           "heading": "Next stage, without promised dates",
           "paragraphs": [
-            "Priority: maintaining the base and reliably delivering fixes for Linux with Flatpak. Windows: testing pending. Production signing and updates, accessibility, connection auditing and evaluating Flathub also remain pending."
+            "Priority: maintain the engine base and deliver fixes reliably. Linux has a Flatpak and Windows an experimental .exe installer. More installer testing, distribution signing, accessibility, connection auditing and Flathub evaluation remain pending."
           ],
           "code": null,
           "links": []
@@ -823,7 +918,7 @@
           "links": [
             {
               "label": "Umbral repository",
-              "href": "https://github.com/Martin08ABM/umbral-browser"
+              "href": "https://github.com/Umbral-Browser/umbral-browser"
             },
             {
               "label": "Zen Browser",
@@ -846,26 +941,41 @@
       "intro": "Development summary; not a substitute for published release notes.",
       "sections": [
         {
-          "heading": "Status as of 4 November 2026",
+          "heading": "Umbral 1.0.4 — 25 December 2026",
           "paragraphs": [
-            "Linux test packages have been generated. No new tags, signatures or stable versions are assigned here. Builds may share the 1.0.0 name; identify each test by its build ID and commit when available."
+            "Linux x86_64 Flatpak and experimental Windows x86_64 .exe packages are published. The pinned base is Zen 1.26b / Firefox 162.0.",
+            "Local AI: optional chat history, configurable unencrypted retention in the profile, Ollama model picker, reviewable page and selection drafts, and separate temporary private history.",
+            "Privacy and experience: locked-off general telemetry and usage reporting, accumulated ETP counts with selectable scope, uBlock Origin improvements, cross-window shortcuts, optional ad-spacing cleanup and interface updates. Optional stable release notices, no automatic download or installation."
           ],
           "code": null,
-          "links": []
+          "links": [
+            {
+              "label": "Official release notes",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/releases/tag/v1.0.4"
+            },
+            {
+              "label": "Previous versions and downloads",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/releases"
+            }
+          ]
         },
         {
-          "heading": "Implemented and tested changes",
+          "heading": "Testing and status",
           "paragraphs": [
-            "Homepage and local shortcuts; ETP metrics; original uBO; optional SearXNG; container inheritance; custom onboarding; General without account/Sync controls; password-saving offers separate from autofill; optional local AI sidebar.",
-            "Extension visibility after onboarding and the AI button moved by Zen into a hidden area were fixed. AI can open without a configured server. Development tests covered temporary profiles; the user also confirmed sending and receiving with a real server. This is not a complete compatible-model matrix."
+            "Release notes describe Linux Flatpak testing and feature testing with simulated services. Validation notes distinguish local, Wine and build-environment tests; they do not replace full installer testing on real Windows. No general performance improvement is claimed without a comparable baseline."
           ],
           "code": null,
-          "links": []
+          "links": [
+            {
+              "label": "Technical validation",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/blob/v1.0.4/docs/umbral-features-validation.md"
+            }
+          ]
         },
         {
           "heading": "Still pending",
           "paragraphs": [
-            "Production infrastructure and keys, manual updates for the experimental Windows ZIP, broader language and accessibility validation, and AI panel interface refinements. No performance improvement has been demonstrated."
+            "Full Windows installer testing (clean install, upgrade, uninstall), distribution signatures, inherited connection auditing, accessibility and Flathub evaluation."
           ],
           "code": null,
           "links": []
@@ -881,20 +991,25 @@
         {
           "heading": "Comença aquí",
           "paragraphs": [
-            "Umbral és un fork de Zen basat en Firefox. Linux amb Flatpak és la plataforma principal; Windows: pendent de proves. No es presenta com una versió estable de distribució general."
+            "Umbral és un fork de Zen basat en Firefox. La versió publicada 1.0.4 ofereix un Flatpak per a Linux x86_64 i un instal·lador .exe experimental per a Windows x86_64. Consulta les notes i els límits de les proves."
           ],
           "code": null,
           "links": [
             {
               "label": "Instal·lació i actualitzacions",
               "href": "install"
+            },
+            {
+              "label": "Notes de la versió 1.0.4",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/releases/tag/v1.0.4"
             }
           ]
         },
         {
           "heading": "Personalitza la pàgina d’inici",
           "paragraphs": [
-            "Afegeix els teus accessos, edita’n el nom i l’adreça, ordena’ls o elimina’ls. No s’afegeixen llocs automàticament. Les targetes inferiors mostren registres ETP i l’estat d’uBlock Origin."
+            "Afegeix els teus accessos, edita’n el nom i l’adreça, ordena’ls o elimina’ls. No s’afegeixen llocs automàticament. Les targetes inferiors mostren registres ETP i l’estat d’uBlock Origin.",
+            "A Configuració → Versions i inici pots limitar les estadístiques acumulades de rastreig al perfil actual o incloure els registrats. No es compten anuncis ni galetes com a rastrejadors. La neteja d’espais publicitaris és opcional per a noms de domini exactes; recarrega la pàgina després de canviar la llista."
           ],
           "code": null,
           "links": []
@@ -912,7 +1027,8 @@
           "paragraphs": [
             "Activa-la a la benvinguda o a Preferències → IA local. El botó obre el panell encara que no hi hagi un model configurat. És opcional i comença desactivada.",
             "Executa un servidor local compatible amb l’API d’OpenAI, configura’n l’adreça base i el nom exacte del model, i desa. Per exemple, http://127.0.0.1:1234/v1 si el servidor escolta allà. Umbral afegeix /chat/completions; no incloguis aquella ruta a l’adreça base. La clau API és opcional segons el servidor.",
-            "Només s’envia una sol·licitud en enviar un missatge. Pots cancel·lar-la, amagar o redimensionar el panell i esborrar la conversa. Umbral no descarrega ni executa el model."
+            "La conversa s’envia en prémer Envia; pots cancel·lar la petició, amagar o redimensionar el panell i esborrar converses. Umbral no baixa ni executa models.",
+            "El selector de models d’Ollama consulta els models locals quan ho demanes. Afegeix una selecció o text de pàgina com a esborrany editable, revisa’l i envia’l. Les finestres normals comparteixen l’historial. A Configuració → IA local pots triar memòria fins a sortir, retenció per inactivitat d’1 a 3650 dies o indefinida. L’historial persistent es desa sense xifrar al perfil; elimina el que ja no necessitis. Les finestres privades comparteixen un historial separat en memòria que s’esborra quan es tanca l’última."
           ],
           "code": null,
           "links": []
@@ -922,6 +1038,14 @@
           "paragraphs": [
             "Les pestanyes noves hereten el contenidor actiu; sense una pestanya útil, es fa servir l’últim utilitzat en aquell espai. Pots seleccionar-ne un altre al desplegable. Els contenidors separen contextos de sessió; no proporcionen anonimat.",
             "uBO manté el panell original al costat de la barra. A Preferències pots deixar de rebre ofertes per desar contrasenyes sense desactivar l’emplenament automàtic ni esborrar claus existents. Algunes integracions de gestors externs amb programes de l’equip necessiten suport específic per a Flatpak."
+          ],
+          "code": null,
+          "links": []
+        },
+        {
+          "heading": "Avisos de versions",
+          "paragraphs": [
+            "A Configuració → Versions i inici pots activar l’avís opcional de versions estables. Amb consentiment, Umbral consulta GitHub mitjançant HTTPS com a màxim cada 24 hores mentre està obert i mostra un avís que pots descartar. No baixa ni instal·la actualitzacions per si sol."
           ],
           "code": null,
           "links": []
@@ -953,23 +1077,28 @@
             },
             {
               "label": "Guia tècnica de compilació",
-              "href": "https://github.com/Martin08ABM/umbral-browser/blob/main/docs/test-builds.md"
+              "href": "https://github.com/Umbral-Browser/umbral-browser/blob/main/docs/test-builds.md"
             }
           ]
         },
         {
           "heading": "Instal·la Umbral a Linux amb Flatpak",
           "paragraphs": [
-            "Amb Flatpak i l’entorn d’execució necessari disponibles, baixa el fitxer .flatpak i executa aquestes ordres des de la carpeta on l’has desat.",
+            "Instal·la Flatpak amb el gestor de paquets de la teva distribució. Per a 1.0.4, afegeix Flathub per a les dependències (runtime i BaseApp 25.08); Umbral s’instal·la des del paquet local baixat, no des de Flathub.",
             "Substitueix NOMBRE_DEL_ARCHIVO.flatpak pel nom del fitxer baixat."
           ],
-          "code": "flatpak install --user ./NOMBRE_DEL_ARCHIVO.flatpak\nflatpak run io.github.martin08abm.umbralbrowser",
-          "links": []
+          "code": "flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo\nflatpak install --user flathub org.freedesktop.Platform//25.08 org.mozilla.firefox.BaseApp//25.08\nflatpak install --user ./NOMBRE_DEL_ARCHIVO.flatpak\nflatpak run io.github.martin08abm.umbralbrowser",
+          "links": [
+            {
+              "label": "Requisits i notes de Flatpak",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/blob/v1.0.4/docs/test-builds.md#linux-x86_64-direct-flatpak-test-bundle"
+            }
+          ]
         },
         {
           "heading": "Instal·la Umbral a Windows",
           "paragraphs": [
-            "Baixa i executa l’instal·lador experimental .exe per a Windows x86_64. Les proves natives de Windows continuen pendents. Conserva una còpia del perfil abans d’actualitzar."
+            "Baixa l’instal·lador .exe experimental per a Windows x86_64 des de GitHub Releases. Comprova’n el nom i la suma SHA-256 publicada. Executa l’instal·lador d’acord amb les restriccions de Windows; no ometis els avisos de seguretat. Les proves del binari i les de l’assistent complet d’instal·lació, actualització i desinstal·lació no són equivalents. Conserva una còpia del perfil."
           ],
           "code": null,
           "links": [
@@ -992,7 +1121,9 @@
           "heading": "Actualitza manualment",
           "paragraphs": [
             "Tanca Umbral i fes una còpia del perfil. A Linux, baixa el .flatpak més recent i executa l’ordre des de la carpeta de baixades. Pots comprovar la versió instal·lada a about:support.",
-            "Substitueix NOMBRE_DEL_ARCHIVO.flatpak pel nom del fitxer baixat."
+            "Substitueix NOMBRE_DEL_ARCHIVO.flatpak pel nom del fitxer baixat.",
+            "A Configuració → Versions i inici pots activar l’avís opcional de versions estables. Amb consentiment, Umbral consulta GitHub mitjançant HTTPS com a màxim cada 24 hores mentre està obert i mostra un avís que pots descartar. No baixa ni instal·la actualitzacions per si sol.",
+            "A Windows, tanca Umbral, fes una còpia del perfil i executa el nou .exe. La ruta d’actualització de l’instal·lador encara necessita validació completa; si falla, no esborris el perfil."
           ],
           "code": "flatpak install --user --reinstall ./NOMBRE_DEL_ARCHIVO.flatpak",
           "links": []
@@ -1014,7 +1145,7 @@
         {
           "heading": "Abast d’aquestes notes",
           "paragraphs": [
-            "Aquestes notes descriuen les funcions conegudes d’Umbral a 4 de novembre de 2026. No són una auditoria completa del trànsit de Firefox, una garantia d’anonimat ni una certificació de compliment normatiu. Les pràctiques de cada proveïdor extern també compten."
+            "Aquestes notes descriuen les funcions documentades d’Umbral 1.0.4 (25 de desembre de 2026). No són una auditoria completa del trànsit de Firefox, una garantia d’anonimat ni una certificació de compliment normatiu. Els servidors externs tenen les seves pràctiques."
           ],
           "code": null,
           "links": []
@@ -1022,26 +1153,37 @@
         {
           "heading": "Proteccions i estadístiques",
           "paragraphs": [
-            "ETP estricte i FPP estan actius; RFP continua desactivat. uBlock Origin es distribueix sense modificar i manté els seus filtres, controls i excepcions. La protecció redueix part del rastreig, però una empremta digital encara pot ser distingible.",
-            "Les targetes consulten només agregats de rastrejadors i galetes de rastreig classificats per ETP, avui i els sis dies UTC anteriors. No són estadístiques d’uBO, anuncis individuals ni peticions HTTP. Firefox exclou l’activitat privada d’aquest registre persistent. La pàgina d’inici rep dos nombres i l’estat d’uBO, no URL ni historial."
+            "ETP estricte i FPP són els valors de protecció per a perfils nous; RFP continua desactivat. uBlock Origin es distribueix sense modificar amb els seus propis filtres, controls i excepcions. Les proteccions redueixen part del rastreig, però l’empremta pot continuar sent distingible.",
+            "La targeta de rastrejadors consulta els registres acumulats classificats per ETP de Firefox. Per defecte inclou el perfil actiu i els registrats; l’opció de perfil actual evita consultar altres perfils. Se n’exclou la navegació privada. La pàgina d’inici rep el total, l’abast i l’estat d’uBlock Origin, no URL, dominis ni historial. Ja no mostra un recompte de galetes ni d’anuncis."
           ],
           "code": null,
-          "links": []
+          "links": [
+            {
+              "label": "Definició tècnica de les mètriques",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/blob/v1.0.4/src/browser/extensions/newtab/umbral-privacy-data.md"
+            }
+          ]
         },
         {
           "heading": "IA local i credencials",
           "paragraphs": [
-            "La IA comença desactivada. Activar-la, obrir el panell o desar ajustos no genera trànsit. En enviar, el servidor configurat rep el text de la conversa; no es recullen automàticament pestanyes, pàgines, historial ni formularis. Revisa el text que enganxis i la configuració del servidor.",
-            "Les converses viuen en memòria, separades per finestra i per navegació normal o privada. Amagar el panell les conserva; pots esborrar-les. La clau es desa amb LoginManager, no en aquesta web. Un servidor local pot desar els seus logs: aquella configuració queda fora d’Umbral."
+            "La IA comença desactivada. Pots consultar els models locals d’Ollama a petició explícita, configurar manualment un servidor compatible i preparar el text o selecció d’una pàgina com a esborrany editable. En enviar, el servidor configurat rep un context de fins a 40 missatges i 32.000 caràcters, inclòs el missatge nou. No s’envien automàticament pàgines, pestanyes, historial de navegació ni formularis. Revisa l’esborrany i la configuració del servidor.",
+            "Les finestres normals comparteixen converses. Per defecte es conserven en memòria fins a sortir del navegador. La retenció opcional per inactivitat d’1 a 3650 dies o indefinida desa JSON sense xifrar al perfil local. Pots esborrar una conversa o totes. Les finestres privades tenen un historial separat en memòria que desapareix quan es tanca l’última finestra privada. La clau API es desa amb LoginManager i es vincula a l’endpoint; el servidor pot conservar o reenviar entrades i respostes."
           ],
           "code": null,
-          "links": []
+          "links": [
+            {
+              "label": "Notes de validació de la IA",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/blob/v1.0.4/docs/umbral-features-validation.md"
+            }
+          ]
         },
         {
           "heading": "Connexions externes",
           "paragraphs": [
             "El cercador rep les consultes. SearXNG es contacta en confirmar l’alta d’una instància o en utilitzar-la per cercar; no s’activen suggeriments remots d’aquella instància. uBO pot descarregar llistes i les extensions poden consultar actualitzacions. Les pàgines visitades generen el seu propi trànsit.",
-            "No s’ha completat una auditoria de totes les connexions i serveis heretats de Firefox/Zen. No afirmem «zero connexions», «zero telemetria» ni que el mode privat o Flatpak eliminin tot rastreig. Les actualitzacions automàtiques del navegador no estan operatives; de moment, cal actualitzar-lo manualment."
+            "A 1.0.4, la telemetria general i l’enviament separat d’informes d’ús estan desactivats i bloquejats. Això no equival a «zero connexions»: Remote Settings, extensions, llistes de filtres i altres serveis heretats poden utilitzar la xarxa. No s’ha completat una auditoria de totes les connexions.",
+            "A Configuració → Versions i inici pots activar l’avís opcional de versions estables. Amb consentiment, Umbral consulta GitHub mitjançant HTTPS com a màxim cada 24 hores mentre està obert i mostra un avís que pots descartar. No baixa ni instal·la actualitzacions per si sol."
           ],
           "code": null,
           "links": []
@@ -1049,9 +1191,9 @@
         {
           "heading": "Analítica d’aquest web",
           "paragraphs": [
-            "Si es configura l’identificador d’Umami en compilar, aquest web carrega Umami Analytics des de stats.umbral-browser.org, descrit al projecte com a autoallotjat, per obtenir estadístiques bàsiques d’ús. Umami és una eina d’analítica respectuosa amb la privacitat; la landing no en configura l’ús per crear perfils publicitaris. L’script s’inclou a les pàgines i està configurat per registrar activitat només a umbral-browser.org i www.umbral-browser.org. Sense identificador, no s’inclou.",
-            "El botó de baixada del Flatpak registra l’esdeveniment download amb platform: linux-flatpak. Això mesura clics, no confirma que la descàrrega es completi. El codi de la landing no afegeix altres dades personalitzades a l’esdeveniment. La pàgina visitada, el navegador i l’adreça IP poden intervenir en les peticions; aquest repositori no permet comprovar totes les dades processades o conservades per Umami i l’allotjament.",
-            "El codi propi d’aquest web no estableix galetes ni utilitza emmagatzematge local o de sessió. L’script d’Umami es carrega des d’un servidor extern: el seu codi i la configuració del servidor no són en aquest repositori, de manera que aquestes notes no descriuen tot el seu possible ús d’emmagatzematge o registres."
+            "La integració amb Umami està temporalment desactivada mentre el servidor d’analítica no està disponible. Si es reactiva, el web carregarà el script de stats.umbral-browser.org només si es configura explícitament en compilar.",
+            "Quan estigui activa, registra visites i esdeveniments de clic en descàrregues de Linux i Windows, no descàrregues completades. El codi del web no afegeix altres dades personalitzades a l’esdeveniment. El navegador, la IP i la pàgina poden intervenir en les sol·licituds; la configuració i la retenció del servidor no es poden verificar des d’aquest repositori.",
+            "El codi propi de la landing no estableix galetes ni utilitza emmagatzematge local o de sessió. El script extern i l’allotjament tenen les seves pràctiques."
           ],
           "code": null,
           "links": []
@@ -1090,8 +1232,8 @@
         {
           "heading": "Limitacions conegudes",
           "paragraphs": [
-            "Les actualitzacions del navegador són manuals. Windows: pendent de proves. La signatura de distribució i la publicació a Flathub estan pendents. El castellà del paquet complet i les integracions natives de gestors externs necessiten una validació més àmplia.",
-            "Les targetes ETP poden trigar a registrar activitat i no compten bloquejos d’uBO. La IA necessita un servidor i un model actius. No s’ha demostrat una millora de rendiment respecte d’una referència equivalent."
+            "El navegador no s’actualitza automàticament; hi ha avisos opcionals de versions estables. L’instal·lador de Windows és experimental; falta completar les proves d’instal·lació i actualització. Umbral no s’allotja a Flathub. Les integracions natives de gestors de contrasenyes i l’accessibilitat necessiten més validació.",
+            "Els registres ETP poden aparèixer amb retard i no compten bloquejos d’uBO. Si la IA no respon, comprova el servidor, endpoint i model; els avisos de versions no instal·len res. No s’afirma una millora de rendiment general sense proves comparables."
           ],
           "code": null,
           "links": []
@@ -1099,7 +1241,7 @@
         {
           "heading": "Si la IA o les extensions no apareixen",
           "paragraphs": [
-            "Comprova que has instal·lat el paquet regenerat i no només has compilat engine/. La versió del fitxer pot continuar sent 1.0.0: utilitza l’ID de compilació. La IA ha de poder obrir el panell sense model; les extensions han de conservar la ubicació triada. Si això falla, és una regressió que pots informar."
+            "Comprova que has instal·lat el paquet de la release, no només l’arbre engine/. A about:support anota la versió de l’aplicació i l’ID de compilació; els builds antics poden tenir etiquetes ambigües. La IA ha d’obrir-se sense model i les extensions conservar la seva ubicació. Informa dels errors reproduïbles."
           ],
           "code": null,
           "links": []
@@ -1113,14 +1255,17 @@
         {
           "heading": "Informes privats",
           "paragraphs": [
-            "No publiquis detalls d’explotació, secrets ni dades de tercers en un issue normal. A la pestanya Security de GitHub, utilitza «Report a vulnerability» si està habilitat. La disponibilitat no s’ha comprovat ni activat des d’aquesta web.",
-            "Si no apareix el canal privat, obre només una petició de contacte de seguretat, sense descriure la vulnerabilitat. No es publica un correu inventat ni es promet un temps de resposta."
+            "No publiquis detalls d’explotació, secrets ni dades de tercers en un issue normal. Utilitza «Report a vulnerability» a Security del repositori d’Umbral. Es va verificar que està disponible el 27 de desembre de 2026; GitHub requereix iniciar sessió. Si deixa d’estar disponible, demana contacte privat sense revelar detalls."
           ],
           "code": null,
           "links": [
             {
+              "label": "Informa d’una vulnerabilitat de manera privada",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/security/advisories/new"
+            },
+            {
               "label": "Seguretat del repositori",
-              "href": "https://github.com/Martin08ABM/umbral-browser/security"
+              "href": "https://github.com/Umbral-Browser/umbral-browser/security"
             },
             {
               "label": "Com funciona l’informe privat a GitHub",
@@ -1139,10 +1284,15 @@
         {
           "heading": "Estat de manteniment",
           "paragraphs": [
-            "Umbral és experimental. Encara no hi ha un calendari garantit de correccions, una matriu de versions suportades ni un canal operatiu d’actualització del navegador. Heretar Firefox no és suficient: integrar i distribuir les correccions continua sent responsabilitat del projecte."
+            "Umbral és experimental. No hi ha un calendari garantit de correccions ni una matriu de versions suportades. La 1.0.4 es basa en Zen 1.26b i Firefox 162.0 segons les fonts fixades. Els avisos opcionals no instal·len actualitzacions; consulta les releases i els avisos de seguretat. Heretar Firefox no implica incorporar automàticament totes les seves correccions."
           ],
           "code": null,
-          "links": []
+          "links": [
+            {
+              "label": "Bases del motor",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/blob/v1.0.4/docs/engine-source-bases.md"
+            }
+          ]
         }
       ]
     },
@@ -1246,7 +1396,7 @@
         {
           "heading": "Etapa següent, sense dates promeses",
           "paragraphs": [
-            "Prioritat: manteniment de la base i lliurament fiable de correccions a Linux amb Flatpak. Windows: pendent de proves. També queden pendents signatures i actualitzacions de producció, accessibilitat, auditoria de connexions i avaluació de Flathub."
+            "Prioritat: mantenir la base i lliurar correccions de manera fiable. Linux té Flatpak i Windows un instal·lador .exe experimental. Queden pendents més proves de l’instal·lador, signatura de distribució, accessibilitat, auditoria de connexions i avaluació de Flathub."
           ],
           "code": null,
           "links": []
@@ -1260,7 +1410,7 @@
           "links": [
             {
               "label": "Repositori d’Umbral",
-              "href": "https://github.com/Martin08ABM/umbral-browser"
+              "href": "https://github.com/Umbral-Browser/umbral-browser"
             },
             {
               "label": "Zen Browser",
@@ -1283,26 +1433,41 @@
       "intro": "Resum de desenvolupament; no substitueix les notes d’una release publicada.",
       "sections": [
         {
-          "heading": "Estat a 4 de novembre de 2026",
+          "heading": "Umbral 1.0.4 — 25 de desembre de 2026",
           "paragraphs": [
-            "S’han generat paquets Linux de prova. Aquí no s’assignen tags, signatures ni versions estables noves. Les compilacions poden compartir el nom 1.0.0; identifica cada prova per l’ID de compilació i el commit quan estigui disponible."
+            "S’han publicat els paquets Flatpak per a Linux x86_64 i .exe experimental per a Windows x86_64. La base fixada és Zen 1.26b / Firefox 162.0.",
+            "IA local: historial de converses opcional, retenció configurable sense xifrar al perfil, selector de models Ollama i esborrany revisable de pàgines i seleccions; historial privat temporal separat.",
+            "Privacitat i experiència: telemetria general i informes d’ús bloquejats, recomptes ETP acumulats amb abast seleccionable, millores d’uBlock Origin, accessos sincronitzats entre finestres, neteja opcional d’espais publicitaris i canvis d’interfície. Avisos opcionals de versions estables, sense baixada ni instal·lació automàtiques."
           ],
           "code": null,
-          "links": []
+          "links": [
+            {
+              "label": "Notes oficials de la release",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/releases/tag/v1.0.4"
+            },
+            {
+              "label": "Versions anteriors i descàrregues",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/releases"
+            }
+          ]
         },
         {
-          "heading": "Canvis implementats i provats",
+          "heading": "Proves i estat",
           "paragraphs": [
-            "Pàgina d’inici i accessos locals; mètriques ETP; uBO original; SearXNG opcional; herència de contenidors; benvinguda pròpia; General sense accessos de compte i Sync; ofertes de desament separades de l’emplenament automàtic; panell d’IA local opcional.",
-            "Es van corregir la visibilitat d’extensions en acabar la benvinguda i el botó d’IA que Zen traslladava a una zona oculta. La IA pot obrir-se sense configurar servidor. Les proves de desenvolupament van cobrir perfils temporals; l’usuari també va confirmar enviament i recepció amb un servidor real. Això no és una matriu completa de models compatibles."
+            "Les notes de release descriuen proves de Flatpak a Linux i de funcionalitats amb servidors simulats. Les notes de validació distingeixen les proves locals, amb Wine i de l’entorn de compilació; no substitueixen les proves completes de l’instal·lador en Windows real. No s’afirma una millora general de rendiment sense una referència comparable."
           ],
           "code": null,
-          "links": []
+          "links": [
+            {
+              "label": "Validació tècnica",
+              "href": "https://github.com/Umbral-Browser/umbral-browser/blob/v1.0.4/docs/umbral-features-validation.md"
+            }
+          ]
         },
         {
-          "heading": "Pendent",
+          "heading": "Encara pendent",
           "paragraphs": [
-            "Infraestructura i claus de producció, actualització manual del ZIP experimental de Windows, validació més àmplia d’idioma i accessibilitat, i millores d’interfície del panell d’IA. No s’ha demostrat una millora de rendiment."
+            "Validació completa de l’instal·lador de Windows (instal·lació neta, actualització, desinstal·lació), signatures de distribució, auditoria de connexions heretades, accessibilitat i avaluació de Flathub."
           ],
           "code": null,
           "links": []
