@@ -14,6 +14,6 @@ const links = [{page:'docs',label:labels.docs},{page:'install',label:labels.inst
     {links.map(link => <a href={pagePath(lang,link.page)} aria-current={link.page===page?'page':undefined}>{link.label}</a>)}
     <details class="mobile-menu"><summary>{labels.menu} ⌄</summary><div>{links.map(link => <a href={pagePath(lang,link.page)}>{link.label}</a>)}</div></details>
     <LanguagePicker lang={lang} page={page} />
-    <a class="github" href="https://github.com/Martin08ABM/umbral-browser" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="github" href="https://github.com/Umbral-Browser/umbral-browser" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
 </nav>
