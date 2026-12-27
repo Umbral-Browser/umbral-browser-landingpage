@@ -10,6 +10,11 @@ function walk(dir) {
   });
 }
 const pages = walk(root).filter(file => file.endsWith('.html'));
+const canonicalBase = new URL(process.env.SITE_URL || 'https://www.umbral-browser.org');
+const sitemap = fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
+assert.equal((sitemap.match(/<loc>/g)||[]).length,30,'sitemap must include each localized page once');
+assert.equal(new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])).size,30);
+assert.match(fs.readFileSync(path.join(root,'robots.txt'),'utf8'), /Sitemap: https?:\/\/[^\s]+\/sitemap\.xml/);
 assert.equal(pages.length,30,'Expected 10 pages in each of three languages.');
 let links = 0;
 for (const file of pages) {
@@ -19,7 +24,13 @@ for (const file of pages) {
   assert.match(html,new RegExp(`<html lang="${lang}"`),relative);
   assert.equal((html.match(/<h1\b/g)||[]).length,1,relative+' must have one h1');
   assert.match(html, /id="main-content"/, relative+' must provide skip target');
-  assert.match(html, /rel="canonical"/, relative+' must have canonical metadata');
+  const route = '/' + relative.replace(/index\.html$/, '');
+  const canonical = new URL(route, canonicalBase).href;
+  assert.ok(html.includes('rel="canonical" href="'+canonical+'"'),relative+' incorrect canonical');
+  assert.ok(sitemap.includes('<loc>'+canonical+'</loc>'),relative+' missing in sitemap');
+  assert.ok(html.includes('rel="sitemap" href="/sitemap.xml"'),relative+' sitemap link missing');
+  assert.doesNotMatch(html, /github\.com\/Martin08ABM\/umbral-browser/i,relative+' old repo namespace');
+  assert.doesNotMatch(html, /(?:ZIP experimental|experimental Windows ZIP|experimental ZIP|últimos siete días UTC|last seven UTC days|últims set dies UTC)/i,relative+' outdated claim');
   assert.equal((html.match(/hreflang="(?:es|en|ca)"/g)||[]).length,6,relative+' needs alternate and picker links');
   const downloadsPage = /^(?:(?:en|ca)\/)?(?:install\/)?index\.html$/.test(relative);
   const resolver = /<script\b[^>]*src="\/download\.js"[^>]*><\/script>/g;
@@ -27,6 +38,8 @@ for (const file of pages) {
   const otherHtml=html.replace(resolver,'');
   const scripts = [...otherHtml.matchAll(/<script\b[^>]*><\/script>/g)].map(match => match[0]);
   assert.ok(scripts.length <= 1, relative+' must not include other scripts');
+  const expectAnalytics=process.env.PUBLIC_UMAMI_ENABLED === 'true' && Boolean(process.env.PUBLIC_UMAMI_WEBSITE_ID?.trim());
+  assert.equal(scripts.length,expectAnalytics?1:0,relative+' analytics must be explicit opt-in');
   assert.equal((otherHtml.match(/<script\b/g)||[]).length, scripts.length, relative+' contains unexpected scripts');
   if (scripts.length) {
     assert.match(scripts[0], /\bdefer\b/);
@@ -34,8 +47,11 @@ for (const file of pages) {
     assert.match(scripts[0], /data-website-id="[^" ]+"/);
     assert.match(scripts[0], /data-domains="umbral-browser\.org,www\.umbral-browser\.org"/);
   }
-  if (relative === 'index.html' || relative === 'en/index.html' || relative === 'ca/index.html') {
-    assert.match(html, /<a\b[^>]*data-umami-event="download"[^>]*data-umami-event-platform="linux-flatpak"/, relative);
+  if (/^(?:(?:en|ca)\/)?index\.html$/.test(relative)) {
+    assert.match(html, /href="#probar" class="button primary"/, relative+' front-page download CTA missing');
+  }
+  if(downloadsPage) for(const platform of ['linux-flatpak','windows-exe']) {
+    assert.ok([...html.matchAll(/<a\b[^>]*>/g)].some(match=>match[0].includes('data-umbral-download="'+platform+'"') && match[0].includes('data-umami-event-platform="'+platform+'"')),relative+' missing download event marker '+platform);
   }
   if (downloadsPage) {
     for (const platform of ['linux-flatpak','windows-exe']) {
