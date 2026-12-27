@@ -47,7 +47,7 @@ Los recursos y enlaces internos suponen alojamiento en la raíz del dominio, no 
 
 Para activar Umami autoalojado, configura `PUBLIC_UMAMI_WEBSITE_ID` con el ID del sitio en un archivo `.env` local o como variable de entorno del proveedor de alojamiento antes de ejecutar `npm run build`. Por ejemplo: `PUBLIC_UMAMI_WEBSITE_ID=tu-id npm run build`. Sin esa variable, no se incluye el tracker. Solo se activa en `umbral-browser.org` y `www.umbral-browser.org`. Los clics de descarga registran el evento `download` y la propiedad `platform`.
 
-Las URLs de ambos botones están en `src/content/downloads.ts`. Por ahora apuntan a GitHub Releases; sustituye `linuxFlatpak` y `windowsExe` por las URLs directas de los assets cuando se publiquen.
+Los botones enlazan a la última release de GitHub. Solo al pulsarlos, `public/download.js` consulta la API pública sin credenciales ni referrer y elige el asset x86_64 de la plataforma, con o sin versión en el nombre. Si falta, hay ambigüedad o falla la API, abre la página de la última release. Sin JavaScript se conserva ese enlace; no hay peticiones de GitHub al cargar la página.
 
 En Cloudflare Pages, Netlify u otro alojamiento estático: comando `npm run build`, directorio de salida `dist`. Configura `SITE_URL` con el dominio definitivo y recompila antes de publicar.
 
@@ -57,7 +57,7 @@ En Cloudflare Pages, Netlify u otro alojamiento estático: comando `npm run buil
 
 Puedes sustituirlas por capturas más recientes con los mismos nombres. Ajusta también las dimensiones y pies de foto en `Landing.astro` si corresponde.
 
-Se presenta Linux con Flatpak como plataforma principal y Windows como ZIP experimental con actualización manual. No se anuncian descargas estables, anonimato, resultados de rendimiento ni estadísticas de uBO que el producto no ofrece.
+Se presenta Linux con Flatpak como plataforma principal y Windows como instalador .exe experimental con actualización manual. No se anuncian descargas estables, anonimato, resultados de rendimiento ni estadísticas de uBO que el producto no ofrece.
 
 ## Créditos
 

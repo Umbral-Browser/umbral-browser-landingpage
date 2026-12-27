@@ -1,4 +1,2 @@
-// Replace each releases page URL with its published asset URL when available.
-export const downloadUrls = {
-  linuxFlatpak: 'https://github.com/Umbral-Browser/umbral-browser/releases/latest/download/umbral-linux-x86_64.flatpak',
-};
+// Native links remain usable without JavaScript or if GitHub's API fails.
+export const latestRelease = 'https://github.com/Umbral-Browser/umbral-browser/releases/latest';
